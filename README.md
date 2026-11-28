@@ -1,6 +1,6 @@
 # Agent Control
 
-**Draft v0.3 (pending owner approval). Not activated.**
+**Draft v0.3 (wording approved by the owner). Not activated.**
 
 A proposed way to manage several projects through one conversation. You set direction, master control keeps the overview, and each project lead runs its team and checks the results.
 
@@ -74,7 +74,7 @@ The first trial uses two chats and one fictional opening-choice record. Mac Code
 
 This first trial exercises the [owner round trip](examples/project-round-trip.md). A later run can swap provider roles on the two machines. Worker acknowledgment, competing master entry points, safe interruption, and missed-run reporting still need their own tests before live adoption.
 
-### Draft v0.3 (pending owner approval)
+### Draft v0.3
 
 Draft v0.3 adds these generic rules:
 
@@ -84,7 +84,7 @@ Draft v0.3 adds these generic rules:
 - **Stalled work** (waiting on input nobody can give, or past its no-progress limit, counted only while a run is active on a reachable approved host) is stopped and raised in the pane; non-interactive launches close standard input (§8).
 - **Pilot success measures** with a window, denominators, and zero-tolerance versus directional measures (§10).
 
-Codex reviewed an earlier v0.3 diff and required changes; this revision addresses them. No review verdict covers it yet.
+The owner approved the v0.3 wording as the working design on 2026-11-28 (revision `e17f7e4`). This approves the design text only; it does not activate the scheme, enroll projects, or grant any permission. Codex reviewed three successive v0.3 drafts; each returned CHANGES_REQUIRED and its findings were fixed. The final wording fixes after the third pass were not re-reviewed, so no review verdict covers `e17f7e4`.
 
 ### Remaining questions
 
