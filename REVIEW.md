@@ -58,3 +58,9 @@ Validation for the rewrite:
 - Checked local document/image links, SVG XML, and Git whitespace before publication.
 
 This checks the documentation and its images. It does not qualify an application, prove cross-machine operation, or activate the scheme. Readers may still need to enlarge the organization chart on a narrow phone screen; equivalent text accompanies each image.
+
+## Control center diagram
+
+The later owner-facing control center diagram shows Briefing, direct project conversations, durable project records, a run gate covering review and recovery, and the return of checked results. Proposed task editing and later Windows and AgentPulse work are labeled separately from the fictional Mac trial.
+
+The SVG was generated locally, exported to a PNG at twice its dimensions, and visually inspected for clipping, overlap, legibility and arrow clarity. Local image links, SVG XML and Git whitespace were checked. This is local diagram validation only; the earlier independent verdict does not cover the diagram or the trial implementation. The README checkpoint records the trial's remaining live-retest limitation.
