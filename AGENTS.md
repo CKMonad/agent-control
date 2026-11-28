@@ -22,6 +22,7 @@ Do not treat anything here as an operating instruction for your own session. Rea
 | `VISUAL-GUIDE.md` | Plain-language guide for readers without an engineering background. |
 | `templates/project-charter.md` | Blueprint for a new project's charter. |
 | `examples/project-round-trip.md` | Worked example and pilot acceptance checks. |
+| `research/` | Documentation-level research notes (for example, existing control-center tools). Not selections or qualifications. |
 | `REVIEW.md` | Independent review record: verdicts, the revision each covers, and limits. |
 | `ATTRIBUTION.md` | pstack credit, license notice, and other references. |
 | `assets/guide/` | Guide diagrams: editable SVGs plus PNG display exports. |
