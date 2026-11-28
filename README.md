@@ -40,7 +40,7 @@ Last verified: 2026-11-27. Design documentation, synthetic Git rehearsal, and Ma
 - The visual guide was rewritten in `b05617c` after readability and rendering feedback. Four rendered PNGs replace five Mermaid diagrams; editable SVGs and `scripts/build-guide.py` accompany them. All four images were rendered and inspected locally. See [review and validation limits](REVIEW.md).
 - A privacy audit of `b05617c`, its five-commit history, commit metadata, image metadata, and ancillary GitHub material found no accidental personal information, credentials, or private operational content. This is a point-in-time finding, not a guarantee for later additions. The repository remains private and its original material still needs a license before an open-source release.
 
-For a fresh session, read this README, then the visual guide and charter. Use the template and worked example to understand the intended decision flow. Recheck actual Git state before relying on this checkpoint.
+For a fresh session, agents load [AGENTS.md](AGENTS.md) (Claude Code via `CLAUDE.md`). Read this README, then the visual guide and charter. Use the template and worked example to understand the intended decision flow. Recheck actual Git state before relying on this checkpoint.
 
 ### Resume the round-trip pilot
 
