@@ -2,15 +2,17 @@
 
 **Status:** Draft — not activated.
 
-**Master charter version and exceptions:** <identified version; explicit exceptions and rationale. Template supplied with draft v0.1.>
+**Master charter version and exceptions:** <identified version; explicit exceptions and rationale. Template supplied with draft v0.2.>
 
 **Project ID:** <stable logical ID, independent of machine paths and session titles>
+
+**Domain:** <personal, or the work organization this project belongs to; its identity, privacy, provider, and record-store rules apply>
 
 **Owner:** <role or approved public handle>
 
 **Project lead and integration owner:** <one logical role ID; resolve the actual session through a machine-local mapping>
 
-Replace placeholders from project evidence. Ask the owner only for choices or information that cannot be established from authorized sources. Completing this template does not activate it.
+Master pre-fills this template during [project intake](../CHARTER.md#new-project-intake). Replace placeholders from project evidence and applicable preferences. Ask the owner only for choices or information that cannot be established from authorized sources. Completing this template does not activate it.
 
 ## Objective and owner judgment
 
@@ -47,6 +49,8 @@ If these mechanisms are unqualified, mark them unverified and keep the project u
 
 - Existing permissions and reserved owner approvals: <references>
 - Master's delegated authority in this project: <specific scope, or none>
+- Standing approvals that apply here: <entries from the preference record, by scope; none at start>
+- Unattended execution allowed: <which approved work may run in the background, on which hosts, or none>
 - Approved provider/reviewer routes and data scope: <references; no secrets>
 - Resource and included-usage limits: <limits>
 - Git sync/publication and deployment authority: <separate scopes>

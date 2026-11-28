@@ -1,6 +1,6 @@
 # Agent Control
 
-**Draft v0.1. Not activated.**
+**Draft v0.2. Not activated.**
 
 A proposed way to manage several projects through one conversation. You set direction, master control keeps the overview, and each project lead runs its team and checks the results.
 
@@ -25,6 +25,22 @@ Keep actual project records, portfolio decisions, fleet views, and enrollment da
 
 The documents are being developed privately with possible future open-source publication in mind. No license for this repository's original material has been selected yet; see [attribution](ATTRIBUTION.md) for the separate license of pstack.
 
+## Goals
+
+Stated by the owner on 2026-11-27. These drive the design; the [charter](CHARTER.md) turns them into rules.
+
+- **One pane of control on top.** A single control center shows everything the owner has in flight, so they stop carrying the state of every project in their head. This is the first priority.
+- **No rebuilding context.** Master and leads catch up from records. The owner gives a decision once and never retells the story.
+- **Scope is everything.** Every project where the owner uses agents or harnesses, work and personal, is in scope.
+- **Domains, one person.** The control center separates work from personal (and one work organization from another), while still representing the owner as one person with one set of priorities. See [charter §5a](CHARTER.md#5a-domains).
+- **Learn the owner's preferences over time.** Patterns in decisions and approvals become explicit, owner-confirmed preferences, scoped to the owner as a whole or to one domain.
+- **Autonomy that grows by confirmation.** Start conservative. At each update, master proposes specific actions to "just do from now on"; the owner confirms each one. Actions with heightened security risk are never promoted this way.
+- **Guided project intake.** Starting a project from master pre-fills what it can, asks the owner for inputs and existing context, and only then seeds the project.
+- **Runs unattended.** Work continues in the background without an open session, within what the owner has already approved.
+- **Reachable from anywhere.** Master is available from whatever the owner has open: Claude or Codex phone apps, desktop apps, and other entry points.
+- **Text first, voice later.** Conversational text now; voice may be explored.
+- **Measured.** The pilot defines how success is measured.
+
 ## Design priority
 
 Design for the owner's actual workflow first. The current preferences are Codex and Claude, Mac and Windows, direct conversations with project leads, and automatic continuity back to master control. Possible future sharing should not add abstractions, packaging, or extra process before this works for the owner.
@@ -34,6 +50,8 @@ Keep explanations accessible to readers without an engineering background. Techn
 ## Current checkpoint
 
 Last verified: 2026-11-27. Design documentation, synthetic Git rehearsal, and Mac readback of the pilot seed. The Windows leg is pending.
+
+- **Draft v0.2 (2026-11-27)** adds the owner's goals above: the control pane, domains, unattended execution, graduated autonomy, the preference record, and guided project intake (charter §3, §5a, §6, §9, §10; template; visual guide). The owner has not yet reviewed the v0.2 charter wording for adoption, and no independent review covers it.
 
 - **Draft, inactive, private.** The isolated pilot uses a fictional project. No live projects are enrolled.
 - The charter, project template, worked example, attribution, and independent review are in this repository. Claude's READY_AS_DRAFT verdict covers revision `30130b6`, not later guide changes or activation.
@@ -51,6 +69,14 @@ The first trial uses two chats and one fictional opening-choice record. Mac Code
 3. The owner returns to Mac master and asks “Where are we?” Master fetches the record, reports the decision and constraint, explains what remains exploratory, and drops the resolved request. The owner should only give the decision once. Then simulate a failed refresh and check that master reports its last verified revision and what it could not check.
 
 This first trial exercises the [owner round trip](examples/project-round-trip.md). A later run can swap provider roles on the two machines. Worker acknowledgment, competing master entry points, safe interruption, and missed-run reporting still need their own tests before live adoption.
+
+### Open design questions
+
+- **Work domains:** is the owner's work one organization or several? Each organization is its own domain with its own walls.
+- **Where master's store lives:** a private personal repository holding only pointers, status, and preferences is the default candidate. If an employer restricts work metadata (project names, statuses) in personal stores, work status stays in a work store and master reads it live.
+- **Reaching master from phone and desktop apps:** which entry points can read and write the shared master store, and how fresh their view is.
+- **Unattended execution:** which hosts run background work, how usage limits are budgeted, and how blocked approvals reach the owner.
+- **Success measures:** concrete pilot metrics (for example, times the owner had to restate context, stale or wrong status reports, attention items the owner found useful).
 
 ### Further design work
 

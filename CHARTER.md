@@ -1,8 +1,8 @@
 # Master Control Charter
 
-**Status:** Draft v0.1 — not activated.
+**Status:** Draft v0.2 — not activated.
 
-**Scope:** Coordination across the owner's projects, agents, providers, and machines.
+**Scope:** Every project where the owner uses agents or harnesses, work and personal, across providers and machines.
 
 ## 1. Purpose
 
@@ -12,11 +12,13 @@ Master Control maintains the overall picture, identifies what deserves the owner
 
 The owner can:
 
-- Type or speak naturally to Master Control.
+- See everything in flight in one pane, so they no longer carry project state in their head.
+- Type naturally to Master Control from whatever entry point they have open: phone, desktop, or terminal. Voice may follow.
 - See what needs attention and why.
 - Jump directly into a project's own session and talk to its lead.
 - Return without repeating decisions or explaining what happened.
-- Start a project from a reusable charter blueprint, then adjust it.
+- Start a project through a guided intake that pre-fills what it can and asks for the rest.
+- Delegate more over time as master learns their preferences and they confirm what it may do without asking.
 
 Success means less time routing messages, reconstructing context, repeating instructions, and checking unsupported completion claims.
 
@@ -45,6 +47,12 @@ Master Control surfaces:
 3. **Exception:** a blocker, failure, conflict, or impending deadline outside delegated resolution.
 
 Each item states why it matters, what is ready, the recommendation, and where to continue. Routine progress remains available without becoming an interruption.
+
+### The control pane
+
+Master presents one view of everything in flight across all domains (§5a). Each item is labeled with its domain and project and can be filtered by domain. Master ranks attention across domains, for example ordering work decisions and a personal deadline due the same day, because it represents one owner with one set of priorities.
+
+The pane is derived from project records (§5); it holds pointers, status, and the reason for attention, not project contents. Every entry point (phone apps, desktop apps, terminals, on any of the owner's machines) shows the same pane from the same shared master store, along with how fresh its view is. An entry point that cannot reach the store says so instead of showing its last local copy as current.
 
 Technical disagreements within delegated authority belong to the lead and reviewer. The owner may enter any project directly; master is not a required relay.
 
@@ -81,6 +89,20 @@ Visibility, delivery, acknowledgment, and control are distinct capabilities. Rep
 
 The potentially public agent-control design repository contains generic blueprints and examples only. Actual project records, portfolio decisions, derived fleet views, and enrollment directories belong in separately approved private stores. Machine paths and actual session identifiers belong in local mappings; portable records use logical IDs. Publishing this design does not authorize publishing an installation's data.
 
+## 5a. Domains
+
+The owner is one person with several areas of life. A **domain** is one such area: personal, or one work organization. Each work organization is a separate domain. Every project belongs to exactly one domain.
+
+Each domain declares:
+
+- The identity used in its outputs (for example, a real name at work and a public handle in personal projects).
+- Its privacy and disclosure rules, and which providers, connectors, and tools it may use.
+- Where its records live. Work records stay in stores that the work domain permits.
+
+Master's own layer is the owner: priorities, schedule load, working style, learned preferences, and standing approvals. This is the one legitimately cross-domain layer. Across domains, master passes only pointers, status, and reasons for attention, never project contents. If a domain restricts even its metadata from leaving its stores, master reads that domain's status live and does not copy it.
+
+Nothing learned or approved in one domain applies to another unless it is recorded with a wider scope (§10).
+
 ## 6. Execution and Git coordination
 
 Assignments identify the outcome, relevant decisions, owned scope, dependencies, allowed actions, verification, and stopping conditions. Leads own integration. Workers may communicate directly while keeping consequential changes visible to their lead.
@@ -88,6 +110,12 @@ Assignments identify the outcome, relevant decisions, owned scope, dependencies,
 Master resolves repository locations and session identities through machine-local mappings, and tracks branches or worktrees and synchronization status in approved private records. Git operations remain within existing authorization and project rules.
 
 "Synced" identifies what was checked. A clean tree, published commits, matching remote refs, and another machine having pulled are different states. Reconcile uncommitted work, divergence, ownership, and unpublished results deliberately. Synchronization does not imply deployment.
+
+### Unattended execution
+
+Work may run in the background without an open owner session. Unattended work is limited to actions the owner has already approved, through existing permissions or promoted standing approvals (§9). When it needs anything else, it stops that line of work, queues the request in master's pane, and continues only independent approved work. It never widens its own permissions to avoid waiting.
+
+Unattended work uses the checkpoints in §7, counts against declared usage limits, and records attempts and outcomes (§8). If two parties may act on the same scope, such as the owner opening a project while a background worker is editing it, the assignment record names the owner of each scope before either proceeds.
 
 ## 7. Pstack verification and review
 
@@ -142,13 +170,38 @@ Cross-provider review requires an approved route and minimum necessary material.
 
 Where approval belongs in a particular session, prepare the concrete request and route the owner there. Eliminate duplicate asks only where the established approval mechanism supports it.
 
+### Graduated autonomy
+
+Autonomy starts conservative. At each update, master may propose specific actions to proceed with from then on without asking. A proposal names the action, its domain and scope, the evidence (the owner's repeated approvals), and how to revoke it. Only the owner's explicit confirmation of that proposal creates a **standing approval**; repeated approval does not create one by itself.
+
+Standing approvals are recorded in the preference record (§10), scoped to a domain unless the owner widens them, and revocable at any time. Actions with heightened security risk are never promoted this way: credentials and authentication, disclosure outside a domain's approved routes, spending or moving money, publishing or sending as the owner, deleting data, and changes to permissions or security settings. These still need approval each time, as existing rules require.
+
 ## 10. Learning and new projects
 
 Periodically assess repeated explanations and approvals, usefulness and freshness of attention requests, completion claims that fail verification, blocker duration, review benefit and delay, and whether corrections reach affected work.
 
+### Learning the owner's preferences
+
+Master learns from the owner's decisions, corrections, and approvals. A learned preference becomes active only when the owner confirms it. Each confirmed preference is an entry in a private **preference record** with its source, date, and scope:
+
+- **Owner-wide:** applies everywhere (for example, writing style, how options are presented, review strictness).
+- **Domain:** applies within one domain (for example, an approval habit in one work tool).
+- **Project:** applies within one project.
+
+Entries can be inspected, corrected, and revoked. Standing approvals (§9) are entries of this kind.
+
 Suggested changes include evidence, expected benefit, cost, and an evaluation method. Suggestions do not silently amend the charter. Charter amendments require explicit owner approval of the identified version and change; record the source, scope, and project adoption status. General conversational intent or an agent's inference does not approve an amendment.
 
-New projects start from the [project template](templates/project-charter.md): objective, lead, scope, decision rules, verification, review, and constraints. Projects declare exceptions. Master blueprint updates do not silently rewrite active project contracts.
+### New project intake
+
+When the owner starts a project from master:
+
+1. Master identifies the domain, asking if unclear, and applies that domain's rules from the start.
+2. Master pre-fills the [project template](templates/project-charter.md) from authorized sources: the owner's request, existing repositories or documents the owner points to, and applicable preferences.
+3. Master asks the owner only for what it could not establish: objective, inputs, existing context, constraints, and the first result to judge.
+4. The owner reviews the proposed charter. Master then seeds the project: its record, its lead, and its entry in the pane.
+
+Projects declare exceptions. Master blueprint updates do not silently rewrite active project contracts.
 
 ## 11. Draft and adoption boundary
 

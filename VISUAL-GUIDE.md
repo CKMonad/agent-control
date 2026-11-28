@@ -6,6 +6,16 @@ You can talk to a lead directly and return to master control without explaining 
 
 **This is a draft design. There is no app to install or working service to switch on yet.** The pictures describe how it should work.
 
+## One place for everything
+
+Master control is your control center for every project where you use agents, at work and at home. It shows everything in flight in one place, so you don't have to keep it all in your head.
+
+Each item is labeled as work or personal, and by organization if you work with more than one. You can filter to just one. Master still sees the whole picture, because it's all you: it can tell you that two work decisions and a personal deadline land today, and suggest an order.
+
+Work and personal stay separate underneath. Master keeps only a short pointer and status for each item, not the work itself. Each area keeps its own rules: which name you use, what may be shared, and which tools are allowed.
+
+You can open master from whatever you have at hand: the Claude or Codex app on your phone, the desktop apps, or a terminal. Each shows the same view and tells you how current it is.
+
 ## Who does what?
 
 ![You set priorities. Master control keeps an overview of your projects. Each project lead manages its team, with a second agent checking work at agreed points.](assets/guide/01-people.png)
@@ -69,6 +79,18 @@ Mac and Windows entry points should use the same decision records. Answering a q
 | **A problem the team cannot resolve** | “The publishing account needs your sign-in.” |
 
 Routine repairs, progress updates, and conversations between agents stay available when you want them. They should not all become interruptions.
+
+## Does it learn how I work?
+
+Yes, but only with your say-so. Master starts cautious and asks a lot. As it notices patterns, it suggests specific things to handle without asking next time, such as “file routine research notes without checking with you.” You confirm or decline each one, and you can take any of them back later.
+
+Some things always need you: signing in, sharing private material, spending money, publishing or sending as you, deleting data, and changing permissions.
+
+Work can keep going while you're away, but only work you've already approved. If an agent needs something new, it waits and adds the question to master's list.
+
+## Starting a new project
+
+Tell master you want to start something. It works out whether it's work or personal, fills in what it already knows, and asks you about the goal, what you have so far, and any limits. Once you agree, it sets up the project and its lead and adds it to your view.
 
 ## Read more or try the design
 
