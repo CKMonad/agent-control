@@ -13,6 +13,7 @@ The intended experience: talk to master, jump into a project's own session, make
 - [Project charter template](templates/project-charter.md)
 - [Worked example: project round trip](examples/project-round-trip.md)
 - [Attribution and sources](ATTRIBUTION.md)
+- [Independent draft review](REVIEW.md) — findings, repairs, verdict, and limits.
 
 ## Status and boundaries
 

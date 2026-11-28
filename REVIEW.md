@@ -1,0 +1,47 @@
+# Independent draft review
+
+**Status:** READY_AS_DRAFT — documentation only; no activation approved.
+
+**Review date:** November 27, 2026.
+
+**Reviewer:** Claude, in a separate review conversation.
+
+**Reviewed revision:** `30130b6cc94355f6cbe383dac7d00e3263fcd13e`.
+
+This is a maintainer's summary of the review, not a transcript. The reviewer received only the draft documents and a repair diff, with text-only instructions. No private project handoffs or operational records were supplied.
+
+## Review sequence
+
+1. Initial review of `5aacd841202a767aafdbc696b65a5ee9f3edefa5`: **CHANGES_REQUIRED**.
+2. Repairs committed as `30130b6cc94355f6cbe383dac7d00e3263fcd13e`.
+3. Focused recheck: **READY_AS_DRAFT**. All four blocking and eight additional findings were resolved.
+
+## Findings and disposition
+
+| Finding | Repair |
+| --- | --- |
+| Owner decisions could be confused with lead interpretations | Preserve owner-source evidence beside labeled interpretations; master attributes decisions it did not witness. |
+| Decisions made through master lacked an owning record | Define project propagation with a pending state and a separate private portfolio record. |
+| Lost hosts could retain assignments indefinitely | Permit explicit owner release, record losses and risks, and fence or isolate conflicting old execution. |
+| Missing-review behavior differed between charter and diagrams | Block the affected gate, allow independent authorized work, and show the return path when review resumes. |
+| Completion lacked a clear meaning | Distinguish scoped verification from completed delivery and any reserved owner acceptance. |
+| Gate diagrams omitted several outcomes | Add repair routes, declined/changed direction, and unconfirmed effects. |
+| Reviewer independence was underspecified | Require a different producing/reviewing session and fresh review context. |
+| Round trip assumed the lead was always running | Reconcile assignment records; show acknowledgment and no-acknowledgment branches. |
+| Multiple masters could revive resolved requests | Derive queues from resolution and supersession in owning records; test both entry points. |
+| Charter changes could be inferred from conversation | Require explicit approval of the identified version and change. |
+| Future public design could accumulate private fleet data | Keep operational records in separately approved private stores and paths/session mappings local. |
+| Template duplicated facts and omitted master's authority | Merge duplicate fields and add explicit project-level master delegation. |
+
+The maintainer separately checked pstack's upstream copyright notice and the redirected primary-source URLs. Claude accepted those checks on recheck; it did not independently browse the sources.
+
+## Limits and remaining notes
+
+- Claude assessed the supplied text and diff; it did not inspect the repository through tools or verify unchanged bytes itself.
+- Mermaid source was reviewed logically, not rendered. Local Markdown file links, diagram fences, and Git whitespace were checked separately. No rendered-layout or runtime qualification is claimed.
+- A changed-direction edge returns to the planning step; the prose controls which review gates must reopen.
+- The Codex/Claude preference is installation-specific and can be generalized before a public release.
+- Portfolio write ownership and conflicts remain explicit pre-adoption design work.
+- Session navigation, propagation, acknowledgment, interruption, fencing, host recovery, and provider access remain unimplemented and unproven.
+
+This report and its README link were added after the reviewed revision. They summarize its verdict; they do not broaden it to later changes or authorize any operation.
