@@ -2,13 +2,13 @@
 
 **Draft v0.1. Not activated.**
 
-A proposed organization for working with agents across projects, providers, and machines. The owner sets direction; a conversational master maintains the overall picture; project leads manage bounded execution and verification.
+A proposed way to manage several projects through one conversation. You set direction, master control keeps the overview, and each project lead runs its team and checks the results.
 
 The intended experience: talk to master, jump into a project's own session, make decisions with its lead, and return to a master that has caught up without asking for the story again.
 
 ## Read the draft
 
-- **[Start with the visual guide](VISUAL-GUIDE.md)** — organization, data flow, decisions, review gates, and recovery.
+- **[Start with the visual guide](VISUAL-GUIDE.md)** — who does what, how you visit a project, and how the team keeps track of your decisions.
 - [Master charter](CHARTER.md)
 - [Project charter template](templates/project-charter.md)
 - [Worked example: project round trip](examples/project-round-trip.md)

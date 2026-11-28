@@ -45,3 +45,16 @@ The maintainer separately checked pstack's upstream copyright notice and the red
 - Session navigation, propagation, acknowledgment, interruption, fencing, host recovery, and provider access remain unimplemented and unproven.
 
 This report and its README link were added after the reviewed revision. They summarize its verdict; they do not broaden it to later changes or authorize any operation.
+
+## Later visual-guide revision
+
+The visual guide was subsequently rewritten for readers without an engineering background. Four static diagrams replace the five Mermaid diagrams. The guide keeps the charter's safeguards in plain language and links to the detailed rules. The earlier Claude verdict does not cover this revision; no new independent Claude review is claimed.
+
+Validation for the rewrite:
+
+- Generated all four SVGs locally and exported them to PNG at twice the SVG dimensions.
+- Inspected each rendered PNG for clipping, overlap, text size, and arrow clarity.
+- Checked the guide against the charter for decision provenance, stale information, pending updates, required review, execution permissions, completion evidence, private records, and offline ownership.
+- Checked local document/image links, SVG XML, and Git whitespace before publication.
+
+This checks the documentation and its images. It does not qualify an application, prove cross-machine operation, or activate the scheme. Readers may still need to enlarge the organization chart on a narrow phone screen; equivalent text accompanies each image.
