@@ -8,6 +8,7 @@ The intended experience: talk to master, jump into a project's own session, make
 
 ## Read the draft
 
+- **[Start with the visual guide](VISUAL-GUIDE.md)** — organization, data flow, decisions, review gates, and recovery.
 - [Master charter](CHARTER.md)
 - [Project charter template](templates/project-charter.md)
 - [Worked example: project round trip](examples/project-round-trip.md)
