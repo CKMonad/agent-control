@@ -18,18 +18,19 @@ The interface supplies a verified link to that project's own session. The owner 
 
 **Project lead:** I'll proceed with A and preserve the danger. B's tutorial remains an idea for later.
 
-No repeat confirmation is required to record that clear direction. The lead records it in the project's owning record:
+The lead's restatement is the visible, correctable interpretation; no extra approval handshake is required for that clear direction. The lead records it in the project's approved private owning record:
 
 ```text
 Decision ID: OPENING-004
 Type: Owner decision
 Decision: Proceed with opening A.
-Constraint: Preserve danger; feeling powerful does not mean reducing difficulty.
+Owner words: "Keep the danger, though. I don't want powerful to mean easy."
+Lead interpretation: Preserve danger; assess whether A feels powerful without making it easy.
 Rationale: A better matches the owner's intended experience.
 Exploration: Revisit B's tutorial later; no implementation requested.
 Affected work: Opening sequence and acceptance criteria.
 Supersedes: The unresolved A/B choice.
-Source: Reference to the owner's turn in this project session.
+Source: Accessible reference to the owner's turn in this project session.
 Next checkpoint: Playable A, with technical review and pacing evidence.
 ```
 
@@ -47,9 +48,9 @@ Independent review checks the changed approach at the agreed checkpoint using th
 
 **Owner, back in master:** Where are we?
 
-Master reconciles the project's decision and status records since its last checkpoint. It checks that the lead updated affected work rather than inferring this solely from the decision's existence.
+Master reconciles the project's decision and assignment records since its last checkpoint. It checks that affected work was updated rather than inferring this solely from the decision's existence; the lead need not be running for those records to be inspected.
 
-**Master:** You chose opening A and asked the team to preserve danger. B's tutorial is parked as an idea. The lead has updated the work; your next checkpoint is the playable opening. No portfolio priorities changed.
+**Master:** The lead recorded your choice of opening A, with your instruction to keep the danger. B's tutorial is parked as an idea. The assignment records show the work was updated; your next checkpoint is the playable opening. No portfolio priorities changed. The decision record is available if you want to inspect or correct that interpretation.
 
 The owner did not have to say "tell master" or repeat the conversation.
 
@@ -68,7 +69,7 @@ Master retries through the approved mechanism or reports the specific access gap
 3. Confirm that master states the decision and constraint accurately.
 4. Confirm that the tutorial idea remains exploratory.
 5. Confirm that affected workers reconcile the change and stale results are not silently integrated.
-6. Resolve the old decision request and confirm it is not surfaced again.
+6. Resolve the old decision request through one master entry point and confirm that neither that entry point nor the other machine's master resurfaces it. If the other host cannot reconcile, it must report uncertainty instead.
 7. Repeat with an unavailable host; master must expose the gap rather than claim current awareness.
 
 These checks assess the round trip. They do not prove every project, host, or provider route works.

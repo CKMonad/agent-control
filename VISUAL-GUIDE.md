@@ -11,7 +11,7 @@ This guide explains the [charter](CHARTER.md); it does not add authority. The di
 ```mermaid
 flowchart TB
     O["Owner / CEO<br/>Vision, priorities, taste, reserved approvals"]
-    M["Master Control<br/>Portfolio awareness and attention routing<br/>Entry points on Windows and Mac"]
+    M["Master Control<br/>Portfolio awareness and attention routing<br/>Entry points on multiple machines"]
     A["Project A lead<br/>Direction, assignments, integration"]
     B["Project B lead<br/>Direction, assignments, integration"]
     W1["Worker A1<br/>Bounded assignment"]
@@ -37,11 +37,16 @@ Solid arrows show direction, assignments, and owner navigation. Dashed arrows sh
 
 There is one execution owner per project and assignment. Two master entry points must reconcile the same ownership; an unreachable host does not automatically release its assignments.
 
+If reconciliation is impossible, only an explicit owner release can clear the reservation, recording unrecovered work and return-of-host risks. Conflicting old execution must be fenced or isolated before new work can conflict with it.
+
 ## 2. Data flow: project facts stay with the project
 
 ```mermaid
 flowchart LR
     AC["agent-control repo<br/>Master charter, template, design decisions"]
+    IN["Owner direction through master"]
+    PD["Private portfolio decision record<br/>Priorities, resources, request resolution"]
+    PEND["Pending propagation<br/>Route through lead or defined write rule"]
     PR["Project-owned records<br/>Adopted charter, decisions, current work<br/>One responsible lead"]
     E["Observed evidence<br/>Actual artifact and resulting effect"]
     V["Master's derived view<br/>References, freshness, responsible lead"]
@@ -49,6 +54,10 @@ flowchart LR
     H["Host observations<br/>Availability, delivery, acknowledgment<br/>Last verified time"]
     L["Machine-local state<br/>Credentials, browser accounts, processes<br/>Runtime databases"]
     AC -->|"Explicitly adopt and adapt a version"| PR
+    IN -->|"Portfolio scope"| PD
+    IN -->|"Project scope"| PEND
+    PEND -->|"Recorded and affected work reconciled"| PR
+    PD -->|"Reconcile decisions and resolved requests"| V
     E -->|"Supports status; records limits"| PR
     PR -->|"Reconcile changes since checkpoint"| V
     H -->|"Qualify what is currently known"| V
@@ -56,7 +65,7 @@ flowchart LR
     L -.->|"Minimal approved observations only"| H
 ```
 
-The master view is derived; it does not overwrite project truth. Git can carry approved durable records, but cannot prove a worker is running or another machine has pulled. Host observations require a qualified access mechanism. Credentials and raw runtime state stay local.
+The master view and attention queue are derived; they do not overwrite project truth. Project and portfolio records own resolution and supersession, so another master cannot revive a request from an old local queue. These operational records belong in approved private stores, outside the potentially public agent-control design repository. Git can carry approved durable records, but cannot prove a worker is running or another machine has pulled. Host observations require a qualified access mechanism. Credentials, paths, session mappings, and raw runtime state stay local.
 
 Write ownership, concurrent updates, and transport remain implementation decisions. Before enrollment, the pilot must prove how records become visible across machines and how conflicting writes are handled. Arrows do not imply instant or guaranteed synchronization.
 
@@ -68,20 +77,26 @@ sequenceDiagram
     participant M as Master
     participant P as Project lead session
     participant D as Project decision record
+    participant A as Assignment records
     participant W as Affected workers
     O->>M: What needs me?
     M-->>O: Ready comparison, why it matters, project link
     O->>P: Open project; choose A, preserve danger
     P-->>O: Proceed with A; tutorial B stays exploratory
-    P->>D: Record decision, rationale, scope, superseded direction
+    P->>D: Record owner source and labeled interpretation
     P->>W: Target correction to affected assignments
-    W-->>P: Reconcile before next consequential action
+    alt Worker acknowledges and reconciles
+        W-->>P: Acknowledge revision; report assignment state
+        P->>A: Record acknowledgment and reconciled scope
+    else No acknowledgment
+        P->>A: Record pending correction; do not claim adoption
+    end
     Note over P,W: In-flight actions use their safe stop or recovery path
     O->>M: Return; where are we?
     M->>D: Reconcile since last checkpoint
-    M->>P: Check affected work was updated
+    M->>A: Check affected work and acknowledgment state
     alt Reconciliation succeeds
-        M-->>O: A chosen, danger preserved, next checkpoint ready
+        M-->>O: Lead recorded A; report actual work and propagation state
     else Project or host unavailable
         M-->>O: Last verified state and explicit awareness gap
     end
@@ -105,26 +120,41 @@ flowchart TB
     AU{"Required execution authority<br/>already present?"}
     DO["Perform authorized integration or delivery"]
     EF["Verify actual resulting effect<br/>Report evidence and limits"]
-    FIX["Lead batches blocking repairs<br/>Preserve evidence; recheck affected gate"]
+    FIX1["Repair gate 1 findings"]
+    FIX2["Repair gate 2 findings"]
+    FIX3["Repair gate 3 findings"]
     ASK["Specific owner decision or approval<br/>Prepared in the appropriate session"]
-    WAIT["Required reviewer unavailable<br/>Show pending review; obey existing gates"]
+    WAIT1["Gate 1 review pending"]
+    WAIT2["Gate 2 review pending"]
+    WAIT3["Gate 3 review pending"]
+    PARK["Park affected execution<br/>Record decline or hold"]
+    EX["Effect unconfirmed or failed<br/>Record exception and recovery"]
+    DONE["Complete only when finish condition met<br/>and any reserved owner acceptance recorded"]
     I --> S --> G1
     G1 -->|"Pass"| F --> G2
     G2 -->|"Pass"| X --> G3
-    G1 -->|"Blocking defect"| FIX
-    G2 -->|"Blocking defect"| FIX
-    G3 -->|"Blocking defect"| FIX
-    FIX -->|"Affected scope only"| G1
+    G1 -->|"Blocking defect"| FIX1 --> G1
+    G2 -->|"Blocking defect"| FIX2 --> G2
+    G3 -->|"Blocking defect"| FIX3 --> G3
     G3 -->|"Pass"| AU
     AU -->|"Yes"| DO --> EF
     AU -->|"No"| ASK
     ASK -->|"Explicit approval in scope"| AU
-    G1 -.->|"Required review missing"| WAIT
-    G2 -.->|"Required review missing"| WAIT
-    G3 -.->|"Required review missing"| WAIT
+    ASK -->|"Declined or held"| PARK
+    ASK -->|"Direction changed; reassess affected gates"| S
+    EF -->|"Effect not confirmed"| EX
+    EF -->|"Verified within stated limits"| DONE
+    G1 -.->|"Required review missing"| WAIT1
+    G2 -.->|"Required review missing"| WAIT2
+    G3 -.->|"Required review missing"| WAIT3
+    WAIT1 -->|"Reviewer available"| G1
+    WAIT2 -->|"Reviewer available"| G2
+    WAIT3 -->|"Reviewer available"| G3
 ```
 
-The repair arrow illustrates returning to an affected gate, not requiring every repair to repeat all three. Independent reviewers inspect artifacts and evidence under approved routes. Codex/Claude agreement is supporting evidence, not proof or owner consent. Small work may use focused checks; existing project gates still apply. Missing review never counts as a pass.
+Repairs return to their affected gate; a repair that changes earlier assumptions also reopens the affected earlier gate. Batch findings and preserve evidence. Independent reviewers are different sessions from the producers, using fresh review context and approved sources. Codex/Claude agreement is supporting evidence, not proof or owner consent. Small work may use focused checks; existing project gates still apply. Missing required review blocks that gate; independent authorized work may continue.
+
+The last box is conditional: passing an effect check alone does not establish completion if the finish condition or reserved owner acceptance remains outstanding. For analysis-only work, the agreed report handoff can be the delivery being verified.
 
 Review traces owner intent through inputs and artifact to effect. A pre-delivery check cannot prove a future delivery succeeded; the post-action check does that. Optional improvements stay separate from blocking defects. Repeated disagreement without new evidence requires a changed approach or specific escalation.
 
@@ -153,10 +183,10 @@ flowchart TB
 
 | Event | Required response |
 | --- | --- |
-| Host unreachable | Show last verified state; retain ownership until safely reconciled. |
+| Host unreachable | Show last verified state; retain ownership until reconciled or explicitly released by owner. Record unrecovered work and fence or isolate conflicting old execution. |
 | Master unavailable | Continue only bounded authorized work; use the agreed urgent route for decisions outside authority. |
 | Scheduled run missed or failed | Record the attempt/outcome; reconcile missed runs when the host returns. |
-| Completion cannot be confirmed | Keep it unverified or blocked; do not infer success from a summary. |
+| Completion cannot be confirmed | Keep an in-progress or blocked state with unverified evidence; do not infer success from a summary. |
 | Model disagreement persists | Investigate evidence, disposition findings, change approach, or escalate the remaining owner choice. |
 | Owner selects a direction | Record it without duplicate confirmation; execution still needs its existing authority. |
 

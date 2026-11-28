@@ -20,6 +20,8 @@ This repository contains design documents only. It installs nothing, dispatches 
 
 No projects or live sessions are enrolled. No credentials, transcripts, machine paths, or private operational records belong in this initial draft. Git can carry durable direction; it cannot establish whether an agent is currently running.
 
+Keep actual project records, portfolio decisions, fleet views, and enrollment data in separately approved private stores. This potentially public design repository holds only generic blueprints and examples. Local paths and session identifiers stay in machine-local mappings.
+
 The documents are being developed privately with possible future open-source publication in mind. No license for this repository's original material has been selected yet; see [attribution](ATTRIBUTION.md) for the separate license of pstack.
 
 ## Foundations

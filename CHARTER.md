@@ -28,7 +28,7 @@ Success means less time routing messages, reconstructing context, repeating inst
 | Master Control | Portfolio awareness, attention routing, dependencies, machine availability, and coordination within delegated authority. |
 | Project lead | Project direction records, planning, assignments, integration, verification, and reporting. |
 | Workers | Bounded assignments with clear ownership, relevant context, completion evidence, and stopping conditions. |
-| Independent reviewer | Challenge assumptions and inspect actual work at appropriate checkpoints. Codex and Claude provide complementary review where authorized and available. |
+| Independent reviewer | A session other than the producing session challenges assumptions and inspects actual work. Use a fresh review context with the relevant sources and evidence. Codex and Claude are the owner's preferred complementary providers where authorized and available; projects name their reviewers explicitly. |
 
 These are responsibilities, not a requirement to keep an agent running for every role. Small projects may have one lead doing the work directly.
 
@@ -57,11 +57,15 @@ Project leads durably record consequential decisions made in their sessions, inc
 - Affected work and superseded direction.
 - A source reference and revision or timestamp.
 
+Keep the owner's words or an accessible source reference alongside the lead's labeled interpretation, within approved private records. An in-session restatement makes that interpretation visible and correctable; it is not another approval request. When master reports a decision it did not witness, attribute it to the lead's record and provide a route to inspect or correct it. A record without accessible supporting evidence remains unverified.
+
 Clear instructions do not require another confirmation merely to record or synchronize them. Material ambiguity gets one focused clarification. Brainstorming remains exploratory unless the owner's intent establishes a decision. Agent recommendations cannot become owner decisions by repetition.
 
 When direction changes, the lead identifies affected assignments and results. Workers reconcile changes before consequential actions. Urgent corrections require targeted notification; a file update alone does not prove receipt. An action already underway may not be immediately interruptible: report that limit and use the established safe stop or recovery procedure. Assess results produced against superseded direction before integration.
 
 When the owner returns, master reconciles changes since its last checkpoint. If reconciliation is unavailable, identify the last verified state and the gap. Do not present stale knowledge as current.
+
+Decisions made through master follow the same rule. Master routes project-scoped direction through the responsible lead or the project's defined write rule into the project-owned record. Until that is recorded and affected work reconciled, show **pending propagation**; do not claim the project has adopted it. Portfolio-level decisions belong to a designated private portfolio decision record, with a responsible master writer and reconciliation rules established before adoption.
 
 ## 5. Shared knowledge and local state
 
@@ -69,15 +73,19 @@ Project records own project facts. Master maintains a consolidated view and atte
 
 The queue is not a second source of project truth. Avoid multiple masters manually maintaining competing copies of the same facts. A later implementation must define write ownership, conflict handling, and reconciliation before shared writes begin.
 
+Resolution and supersession belong to the owning project record, or the private portfolio record for portfolio requests. All master entry points derive request state from those records. They must not resurrect a resolved item from an older local queue; if resolution cannot be reconciled, report uncertainty instead of presenting the request as newly pending.
+
 Portable records include approved charters, decisions, project identities, status checkpoints, and procedures. Credentials, browser accounts, processes, runtime databases, and other sensitive or host-specific material remain machine-local under existing rules.
 
 Visibility, delivery, acknowledgment, and control are distinct capabilities. Report which are actually available.
+
+The potentially public agent-control design repository contains generic blueprints and examples only. Actual project records, portfolio decisions, derived fleet views, and enrollment directories belong in separately approved private stores. Machine paths and actual session identifiers belong in local mappings; portable records use logical IDs. Publishing this design does not authorize publishing an installation's data.
 
 ## 6. Execution and Git coordination
 
 Assignments identify the outcome, relevant decisions, owned scope, dependencies, allowed actions, verification, and stopping conditions. Leads own integration. Workers may communicate directly while keeping consequential changes visible to their lead.
 
-Master tracks repository locations, branches or worktrees, and synchronization status. Git operations remain within existing authorization and project rules.
+Master resolves repository locations and session identities through machine-local mappings, and tracks branches or worktrees and synchronization status in approved private records. Git operations remain within existing authorization and project rules.
 
 "Synced" identifies what was checked. A clean tree, published commits, matching remote refs, and another machine having pulled are different states. Reconcile uncommitted work, divergence, ownership, and unpublished results deliberately. Synchronization does not imply deployment.
 
@@ -106,11 +114,13 @@ Review follows **owner intent → source inputs → produced artifact → result
 
 Reviewers inspect actual work and evidence. Model agreement supports a conclusion; it does not prove correctness. Findings distinguish blocking defects from optional improvements. Batch corrections. Repeated disagreement without new evidence requires a changed approach or specific escalation, not indefinite review.
 
-If independent review is unavailable, continue only within existing permissions and make pending or skipped review visible. Silence is not approval. This draft does not waive a project's required review.
+Missing required independent review blocks passing that gate. Work that does not depend on passing it may continue within existing permissions. Make pending or skipped review visible; when the reviewer returns, resume at the affected gate. Silence is not approval. This draft does not waive a project's required review.
 
 ## 8. Completion, interruption, and recovery
 
 Distinguish in progress, blocked, ready for review, verified within stated limits, and complete. Worker self-report alone cannot establish completion.
+
+**Verified within stated limits** means named checks support a result within their recorded scope. **Complete** additionally means the agreed finish condition is met, applicable integration or delivery and resulting effects are checked, and owner acceptance is recorded where reserved. For an analysis-only assignment, integration or delivery may simply be the agreed report handoff. If an effect cannot be confirmed, retain an appropriate in-progress or blocked state and label the evidence unverified; do not invent completion.
 
 Verification names the observed result and its limits. Format validation does not verify factual content. Scheduling does not prove execution.
 
@@ -119,6 +129,8 @@ Scheduled work records attempts, outcomes, and failures. Reconcile missed runs w
 Workers can continue bounded, authorized work while master is unavailable. Decisions outside that authority wait or use the established urgent escalation route. An agent must have a proactive route to raise urgent decisions; it cannot depend solely on the owner requesting a status update.
 
 Reassignment requires checking the original worker's state and preserving its work. An unreachable assignment remains reserved until safely reconciled.
+
+If safe reconciliation is impossible, only the owner may explicitly release the reservation. Record the release, unrecovered work, and risks of the old host returning. A release does not authorize concurrent conflicting execution: fence the old assignment or use an isolated scope before new work can conflict with it. Otherwise retain the conflict as blocked.
 
 ## 9. Authority and privacy
 
@@ -134,7 +146,7 @@ Where approval belongs in a particular session, prepare the concrete request and
 
 Periodically assess repeated explanations and approvals, usefulness and freshness of attention requests, completion claims that fail verification, blocker duration, review benefit and delay, and whether corrections reach affected work.
 
-Suggested changes include evidence, expected benefit, cost, and an evaluation method. Suggestions do not silently amend the charter. Charter amendments require explicit owner intent; record their scope and project adoption status.
+Suggested changes include evidence, expected benefit, cost, and an evaluation method. Suggestions do not silently amend the charter. Charter amendments require explicit owner approval of the identified version and change; record the source, scope, and project adoption status. General conversational intent or an agent's inference does not approve an amendment.
 
 New projects start from the [project template](templates/project-charter.md): objective, lead, scope, decision rules, verification, review, and constraints. Projects declare exceptions. Master blueprint updates do not silently rewrite active project contracts.
 

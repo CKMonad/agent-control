@@ -2,13 +2,13 @@
 
 **Status:** Draft — not activated.
 
-**Template basis:** Master Control Charter draft v0.1.
+**Master charter version and exceptions:** <identified version; explicit exceptions and rationale. Template supplied with draft v0.1.>
 
 **Project ID:** <stable logical ID, independent of machine paths and session titles>
 
 **Owner:** <role or approved public handle>
 
-**Lead:** <responsible session reference; local mapping where appropriate>
+**Project lead and integration owner:** <one logical role ID; resolve the actual session through a machine-local mapping>
 
 Replace placeholders from project evidence. Ask the owner only for choices or information that cannot be established from authorized sources. Completing this template does not activate it.
 
@@ -23,9 +23,7 @@ Replace placeholders from project evidence. Ask the owner only for choices or in
 
 ## Ownership and records
 
-- Execution/integration owner: <one lead>
 - Canonical current-state and decision records: <references>
-- Relevant master version and explicit exceptions: <references and rationale>
 - Session/host discovery and last verified access: <capabilities and limits>
 - Assignment/write boundaries: <owned areas and dependencies>
 - Reassignment and unavailable-host procedure: <safe reconciliation>
@@ -34,9 +32,10 @@ Use existing project documentation conventions. Avoid creating a competing sourc
 
 ## Decisions and returning to master
 
-The lead records consequential decisions, rationale, source references, affected work, and superseded direction. Label proposals and exploration explicitly. Clear owner instructions do not need another confirmation for bookkeeping.
+The lead records consequential decisions, rationale, owner-source references alongside labeled interpretations, affected work, and superseded direction. Label proposals and exploration explicitly. Clear owner instructions do not need another confirmation for bookkeeping. Requests resolved here stay resolved at every master entry point.
 
 - How master discovers updates: <mechanism, not merely an aspiration>
+- How decisions made through master reach this record: <route; pending propagation until recorded and reconciled>
 - How update receipt/reconciliation is checked: <mechanism>
 - How affected workers detect superseded direction: <mechanism>
 - Freshness limit and unavailable-state behavior: <limits>
@@ -47,6 +46,7 @@ If these mechanisms are unqualified, mark them unverified and keep the project u
 ## Authority and operating constraints
 
 - Existing permissions and reserved owner approvals: <references>
+- Master's delegated authority in this project: <specific scope, or none>
 - Approved provider/reviewer routes and data scope: <references; no secrets>
 - Resource and included-usage limits: <limits>
 - Git sync/publication and deployment authority: <separate scopes>
@@ -70,7 +70,9 @@ Apply the [master's pstack-inspired practices](../CHARTER.md#7-pstack-verificati
 | First representative result | <reviewer> | <real sample> | <condition> |
 | Integration or delivery | <reviewer> | <result and effects> | <condition> |
 
-For small work, state which focused checks replace the full sequence. Define what can proceed if a reviewer is unavailable. Do not waive existing gates. Resolve disputed findings within delegated authority; escalate only the remaining owner choice.
+For small work, state which focused checks replace the full sequence. Missing required review blocks passing that gate; only independent work within existing permissions can continue. Resume at the affected gate when review becomes available. The reviewer is a different session with a fresh review context. Do not waive existing gates. Resolve disputed findings within delegated authority; escalate only the remaining owner choice.
+
+Store the completed charter and operational records in the project's approved private store, not this potentially public design repository. Keep paths and actual session IDs in local mappings. If an unreachable reservation cannot be reconciled, only an explicit owner release can clear it, with unrecovered work and return-of-host risks recorded and conflicting old execution fenced or isolated.
 
 ## Reporting and learning
 
