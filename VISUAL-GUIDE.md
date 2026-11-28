@@ -10,11 +10,23 @@ You can talk to a lead directly and return to master control without explaining 
 
 Master control is your control center for every project where you use agents, at work and at home. It shows everything in flight in one place, so you don't have to keep it all in your head.
 
-Each item is labeled as work or personal, and by organization if you work with more than one. You can filter to just one. Master still sees the whole picture, because it's all you: it can tell you that two work decisions and a personal deadline land today, and suggest an order.
+Each item is labeled work, professional, or personal, depending on whose rules the project follows. Work means an organization's rules apply, such as an employer's, labeled by organization if there's more than one. Professional means your own paid or career work that no organization governs. Personal means your own non-commercial projects. A project inside another project gets the same label, unless it has its own agreement or rules. If it isn't clear which one a project is, it stays unlabeled and out of the shared view until you decide. You can filter to just one. Master still sees the whole picture, because it's all you: it can tell you that two work decisions and a personal deadline land today, and suggest an order.
 
-Work and personal stay separate underneath. Master keeps only a short pointer and status for each item, not the work itself. Each area keeps its own rules: which name you use, what may be shared, and which tools are allowed.
+These areas stay separate underneath. Master keeps only a short pointer and status for each item, not the work itself. Each area keeps its own rules: which name you use, what may be shared, and which tools are allowed.
 
-You can open master from whatever you have at hand: the Claude or Codex app on your phone, the desktop apps, or a terminal. Each shows the same view and tells you how current it is.
+You can open master from whatever you have at hand: the Claude or Codex app on your phone, the desktop apps, or a terminal. Each shows the same view and tells you how current it is. No computer has to stay on. A job runs only on the computers or cloud sessions you've approved for it; if none is available, it waits, and master shows it as waiting. If a running job gets stuck waiting for an answer nobody can give, or makes no progress for longer than its agreed limit, it's stopped and shown to you rather than left hanging. That clock only runs while the job is actually running: time spent waiting for a computer, or on one that has gone offline, doesn't count.
+
+## How should I picture the control center?
+
+![You use Briefing for the overview and a project's own session for direct conversation. Both use durable project records. A run gate limits execution, independent review and automatic recovery. Results return to Briefing. Task bubble editing, Windows execution and AgentPulse remain future work.](assets/guide/05-control-center.png)
+
+**Briefing is your front door.** It shows decisions, checked results and exceptions. Portfolio is one click away when you want the whole map. Master is the conversation that helps you navigate and set priorities.
+
+**The project session is where you work with its lead.** In the proposed task view, each bubble represents a task with its purpose, dependencies, owner, instructions and acceptance check. Editing a bubble changes the owning task record; the lead must acknowledge the change before affected execution proceeds. That editor is still a proposal.
+
+**The project record carries the thread.** Master and the lead catch up from recorded direction and evidence. Underneath, a run gate enforces the approved scope and allowance before each model start, including automatic recovery. An agent returning text makes a result available for review; checked evidence and the required judgment establish completion.
+
+The current fictional Mac trial exercises only a small part of this picture. Paperclip holds its local task records, and Briefing reads them. The Git decision pilot is still separate. Windows execution, the task bubble editor and AgentPulse are pending. AgentPulse would supply health signals to Briefing; it would not replace project ownership or the run gate.
 
 ## Who does what?
 
@@ -90,7 +102,7 @@ Work can keep going while you're away, but only work you've already approved. If
 
 ## Starting a new project
 
-Tell master you want to start something. It works out whether it's work or personal, fills in what it already knows, and asks you about the goal, what you have so far, and any limits. Once you agree, it sets up the project and its lead and adds it to your view.
+Tell master you want to start something. It works out whether it's work, professional, or personal (first checking whether it sits inside another project and has rules of its own), fills in what it already knows, and asks you about the goal, what you have so far, and any limits. Once you agree, it sets up the project and its lead and adds it to your view.
 
 ## Read more or try the design
 
@@ -101,4 +113,4 @@ Tell master you want to start something. It works out whether it's work or perso
 
 The pictures show intended behavior, not proof that projects or machines already share updates. A trial still needs to demonstrate that navigation, notes, reviews, and corrections work. Nothing in this guide activates the system or changes permissions.
 
-Images use static PNG files for consistent display. Editable SVGs: [organization](assets/guide/01-people.svg), [your day](assets/guide/02-your-day.svg), [checks](assets/guide/03-checks.svg), [decisions](assets/guide/04-decisions.svg). Text above and below each picture provides the same explanation without relying on the image.
+Images use static PNG files for consistent display. Editable SVGs: [organization](assets/guide/01-people.svg), [your day](assets/guide/02-your-day.svg), [checks](assets/guide/03-checks.svg), [decisions](assets/guide/04-decisions.svg), [control center](assets/guide/05-control-center.svg). Text above and below each picture provides the same explanation without relying on the image.

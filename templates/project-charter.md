@@ -2,11 +2,11 @@
 
 **Status:** Draft — not activated.
 
-**Master charter version and exceptions:** <identified version; explicit exceptions and rationale. Template supplied with draft v0.2.>
+**Master charter version and exceptions:** <identified version; explicit exceptions and rationale. Template supplied with draft v0.3.>
 
 **Project ID:** <stable logical ID, independent of machine paths and session titles>
 
-**Domain:** <personal, or the work organization this project belongs to; its identity, privacy, provider, and record-store rules apply>
+**Domain:** <the work organization whose rules govern this project, professional, personal, or unclassified until the owner decides (no cross-domain status while unclassified); its identity, privacy, provider, and record-store rules apply. If nested in another project: whether it has its own governing contract or charter; it inherits the parent's domain only if not>
 
 **Owner:** <role or approved public handle>
 
@@ -50,7 +50,7 @@ If these mechanisms are unqualified, mark them unverified and keep the project u
 - Existing permissions and reserved owner approvals: <references>
 - Master's delegated authority in this project: <specific scope, or none>
 - Standing approvals that apply here: <entries from the preference record, by scope; none at start>
-- Unattended execution allowed: <which approved work may run in the background, on which hosts, or none>
+- Unattended execution allowed: <which approved work may run in the background; approved hosts and providers (including any cloud sessions) with the data, tools, and usage budget allowed on each; no-progress limit (§8 of the master charter); or none>
 - Approved provider/reviewer routes and data scope: <references; no secrets>
 - Resource and included-usage limits: <limits>
 - Git sync/publication and deployment authority: <separate scopes>
@@ -85,6 +85,7 @@ Surface decisions, results ready to experience, and exceptions. Before calling w
 - Scheduled work and failure reporting, if any: <mechanism or none>
 - Review repeated corrections and attention costs at: <appropriate milestone>
 - Proposed improvement and how to assess it: <evidence-based change>
+- Pilot measures, if this project is in a pilot (master charter §10): measurement window <dates or milestone>; event-count source <where each instance is recorded>; baseline or comparison <first half vs second half, or recorded baseline>; targets for context restated <rate> and useful attention <rate>
 
 ## Adoption record
 

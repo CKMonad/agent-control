@@ -1,6 +1,6 @@
 # Master Control Charter
 
-**Status:** Draft v0.2 — wording approved by the owner on 2026-11-27 (revision `5f6b1c5`); not activated.
+**Status:** Draft v0.3 — pending owner approval. v0.2 wording approved by the owner on 2026-11-27 (revision `5f6b1c5`). Not activated.
 
 **Scope:** Every project where the owner uses agents or harnesses, work and personal, across providers and machines.
 
@@ -52,7 +52,7 @@ Each item states why it matters, what is ready, the recommendation, and where to
 
 Master presents one view of everything in flight across all domains (§5a). Each item is labeled with its domain and project and can be filtered by domain. Master ranks attention across domains, for example ordering work decisions and a personal deadline due the same day, because it represents one owner with one set of priorities.
 
-The pane is derived from project records (§5); it holds pointers, status, and the reason for attention, not project contents. Every entry point (phone apps, desktop apps, terminals, on any of the owner's machines) shows the same pane from the same shared master store, along with how fresh its view is. An entry point that cannot reach the store says so instead of showing its last local copy as current.
+The pane is derived from project records (§5); it holds pointers, status, and the reason for attention, not project contents. Every entry point (phone apps, desktop apps, terminals, cloud sessions, on any of the owner's machines) builds the same pane from the shared coordination store plus whichever domain status sources (§5a) it is authorized to read live, and shows how fresh each part is. A source it cannot reach or may not read appears as a gap, not as current status; an entry point that cannot reach the store says so instead of showing its last local copy as current. No machine is assumed to be always on. The store is the canonical coordination record, not an authority: reading it does not make a session master or grant any permission (§2).
 
 Technical disagreements within delegated authority belong to the lead and reviewer. The owner may enter any project directly; master is not a required relay.
 
@@ -91,7 +91,13 @@ The potentially public agent-control design repository contains generic blueprin
 
 ## 5a. Domains
 
-The owner is one person with several areas of life. A **domain** is one such area: personal, or one work organization. Each work organization is a separate domain. Every project belongs to exactly one domain.
+The owner is one person with several areas of life. A **domain** is one such area, classified by who governs the work and what data obligations come with it:
+
+- **Work organization:** an employer or other organization whose rules govern the work and its data. Each organization is a separate domain.
+- **Professional:** commercial or career work the owner governs independently, belonging to no employer, even when it is carried into work.
+- **Personal:** noncommercial work the owner controls.
+
+Every project belongs to exactly one domain. A project whose classification is unclear stays unclassified, with no cross-domain status, until the owner decides. A repository nested in another project inherits that project's domain only if it has no separate governing contract or charter of its own.
 
 Each domain declares:
 
@@ -114,6 +120,8 @@ Master resolves repository locations and session identities through machine-loca
 ### Unattended execution
 
 Work may run in the background without an open owner session. Unattended work is limited to actions the owner has already approved, through existing permissions or promoted standing approvals (§9). When it needs anything else, it stops that line of work, queues the request in master's pane, and continues only independent approved work. It never widens its own permissions to avoid waiting.
+
+Each assignment records the hosts and providers approved to run it, including any cloud sessions, with the data, tools, and usage budget allowed on each. Approval to run elsewhere is a precondition, not a transfer of ownership: moving work off its current host needs a recorded handoff from the current execution owner (§2), or the owner's explicit release with the old assignment fenced (§8). Work with no approved host available waits, and the pane shows it as waiting for that host, not as stalled.
 
 Unattended work uses the checkpoints in §7, counts against declared usage limits, and records attempts and outcomes (§8). If two parties may act on the same scope, such as the owner opening a project while a background worker is editing it, the assignment record names the owner of each scope before either proceeds.
 
@@ -154,6 +162,8 @@ Verification names the observed result and its limits. Format validation does no
 
 Scheduled work records attempts, outcomes, and failures. Reconcile missed runs when a host returns. A sleeping or unreachable machine must not appear healthy merely because no error arrived.
 
+Each unattended assignment declares a **no-progress limit**. The clock starts when an approved host accepts a run and resets whenever the run records progress; time spent waiting for an approved host, or on a host that has become unreachable, does not count. A run is **stalled** when it waits for input nobody can provide or reaches its no-progress limit: stop or suspend it, preserve its state, and raise it in the pane as an exception naming what it was waiting on. Non-interactive launches close standard input or supply it explicitly, so a run cannot wait on a prompt no one will see. Work waiting for a host is shown as waiting; a run on an unreachable host is shown as unreachable; neither is stalled.
+
 Workers can continue bounded, authorized work while master is unavailable. Decisions outside that authority wait or use the established urgent escalation route. An agent must have a proactive route to raise urgent decisions; it cannot depend solely on the owner requesting a status update.
 
 Reassignment requires checking the original worker's state and preserving its work. An unreachable assignment remains reserved until safely reconciled.
@@ -177,6 +187,17 @@ Autonomy starts conservative. At each update, master may propose specific action
 Standing approvals are recorded in the preference record (§10), scoped to a domain unless the owner widens them, and revocable at any time. Actions with heightened security risk are never promoted this way: credentials and authentication, disclosure outside a domain's approved routes, spending or moving money, publishing or sending as the owner, deleting data, and changes to permissions or security settings. These still need approval each time, as existing rules require.
 
 ## 10. Learning and new projects
+
+### Pilot success measures
+
+Before the pilot starts, its charter fixes the measurement window, the source of each count, and a numeric target for each directional measure. Directional measures compare the second half of the window with the first half, or with a baseline the owner records before the pilot; when a comparison period's denominator is zero, that rate and comparison are reported as "no data", not as a pass (a zero numerator with a nonzero denominator is a valid 0%). Agents record each instance as it happens, with its source; the owner confirms disputed counts at the end of the window.
+
+| Measure | Counted as | Kind |
+| --- | --- | --- |
+| Stale or wrong status shown as current | Instances, out of all status reports given | Zero tolerance: any instance stops expansion until the cause is fixed and rechecked. |
+| False completion | Claims of *verified* or *complete* (§8) that failed inspection, out of all such claims | Zero tolerance, as above. |
+| Context restated | Times the owner retold something already recorded, out of returns to master or a lead | Directional: must fall to the agreed target. |
+| Useful attention | Attention items the owner agreed deserved attention, out of all items raised | Directional: must rise to the agreed target. |
 
 Periodically assess repeated explanations and approvals, usefulness and freshness of attention requests, completion claims that fail verification, blocker duration, review benefit and delay, and whether corrections reach affected work.
 
