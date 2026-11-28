@@ -1,0 +1,15 @@
+# Never publish machine-local agent state or credentials.
+.env
+.env.*
+!.env.example
+auth.json
+*.sqlite
+*.sqlite3
+*.db
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
+local/
+private/
+transcripts/
