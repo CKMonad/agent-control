@@ -1,6 +1,6 @@
 # Master Control Charter
 
-**Status:** Draft v0.2 — not activated.
+**Status:** Draft v0.2 — wording approved by the owner on 2026-11-27 (revision `5f6b1c5`); not activated.
 
 **Scope:** Every project where the owner uses agents or harnesses, work and personal, across providers and machines.
 

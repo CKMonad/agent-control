@@ -51,7 +51,7 @@ Keep explanations accessible to readers without an engineering background. Techn
 
 Last verified: 2026-11-27. Design documentation, synthetic Git rehearsal, and Mac readback of the pilot seed. The Windows leg is pending.
 
-- **Draft v0.2 (2026-11-27)** adds the owner's goals above: the control pane, domains, unattended execution, graduated autonomy, the preference record, and guided project intake (charter §3, §5a, §6, §9, §10; template; visual guide). The owner has not yet reviewed the v0.2 charter wording for adoption, and no independent review covers it.
+- **Draft v0.2 (2026-11-27)** adds the owner's goals above: the control pane, domains, unattended execution, graduated autonomy, the preference record, and guided project intake (charter §3, §5a, §6, §9, §10; template; visual guide). The owner approved the v0.2 wording as the working design on 2026-11-27 (revision `5f6b1c5`). This approves the design text only; it does not activate the scheme, enroll projects, or grant any permission. No independent review covers v0.2.
 
 - **Draft, inactive, private.** The isolated pilot uses a fictional project. No live projects are enrolled.
 - The charter, project template, worked example, attribution, and independent review are in this repository. Claude's READY_AS_DRAFT verdict covers revision `30130b6`, not later guide changes or activation.
