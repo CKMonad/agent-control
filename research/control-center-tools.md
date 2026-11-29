@@ -79,6 +79,16 @@ Lower fit:
 - Omnara: reportedly closed-source now. Unverified.
 - A longer list is at [awesome-agent-orchestrators](https://github.com/andyrewlee/awesome-agent-orchestrators) (unchecked).
 
+## Trial notes: Happier (paused 2026-11-29)
+
+An isolated Mac install was started and paused before any agent session ran. No model runs were used, no Happier account was created, and Claude/Codex config files were unchanged (checksums matched before and after).
+
+- **How it works:** Happier wraps the agent CLIs (`happier` starts Claude Code, `happier codex` starts Codex) rather than observing sessions started elsewhere. It will not see sessions launched by other tools.
+- **Install:** `@happier-dev/cli` pinned at 0.2.20 installed cleanly from npm into an isolated folder. npm 12 blocks its postinstall, which unpacks bundled tools (ripgrep, difftastic, zellij), unless that script is approved.
+- **Relay pinning:** the `happier-server` runner fetches the latest stable server release from GitHub, verified against Happier's signing key. It ignored the CLI's pinned version (it fetched 0.2.23), cached about 850 MB outside the install folder, and wrote state to `~/.happy/server-light`.
+- **Network exposure:** invoking the runner with `--help` started the server. It bound to all interfaces (ports 3005 and 9090), not loopback, and opened an outbound HTTPS connection to an unidentified cloud host. That host may be analytics; this is unverified.
+- **Before resuming:** run a pinned server binary directly, bind it to 127.0.0.1, point its data directories into the trial folder, and monitor outbound connections. Without an admin-level firewall, "nothing leaves the machine" can be checked but not enforced.
+
 ## Suggested next evaluations
 
 - Alongside AgentPulse, for the cross-machine "what needs me" inbox: **Happier**, which is broader and more mature, and **Codealong**, which is closer to observability but immature.
