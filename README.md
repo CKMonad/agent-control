@@ -49,9 +49,9 @@ Keep explanations accessible to readers without an engineering background. Techn
 
 ## Current checkpoint
 
-Last verified: 2026-11-28. Design documentation, synthetic Git rehearsal, Mac readback of the pilot seed, and a clean live retest of the fictional Mac trial. The fresh three-start allowance closed after two starts with no automatic recovery; both agents are paused with no queued or running work. The Windows leg remains pending.
+Last verified: 2026-11-29. The fictional Paperclip clean live retest remains closed at two of three starts, with both agents paused. A separate native Claude/Codex hook and controlled-failure trial closed at three of three starts. Its two text runs completed, and its deliberately terminated process was escalated to AgentPulse's live Error view by a trial-local exit observer. The Windows leg remains pending.
 
-An isolated Mac AgentPulse observation trial also exercised its native dashboard, recorded fictional task histories, synthetic state changes, live updates and restart persistence without additional model runs. Live CLI hooks and failure escalation remain unqualified; see the trial findings below.
+An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. The subsequent three-run trial verified real native CLI hooks and one controlled exit-observer escalation. General unattended failure detection and alerts remain unqualified; see the findings below.
 
 - **Draft v0.2 (2026-11-27)** adds the owner's goals above: the control pane, domains, unattended execution, graduated autonomy, the preference record, and guided project intake (charter §3, §5a, §6, §9, §10; template; visual guide). The owner approved the v0.2 wording as the working design on 2026-11-27 (revision `5f6b1c5`). This approves the design text only; it does not activate the scheme, enroll projects, or grant any permission. No independent review covers v0.2.
 
@@ -72,7 +72,15 @@ The completion-handoff hold is cleared for this fictional local text workflow. F
 
 The isolated Mac trial used AgentPulse's native hook API and dashboard. The two completed fictional Paperclip runs were imported with explicit RECORDED labels; synthetic sessions tested Working, Waiting, acknowledgement, duplicate delivery and late events. Browser checks confirmed live state changes without a reload, readable histories, completed sessions leaving the active view, narrow layout and no external requests. Trial history survived a manual server restart. No model calls, supervisor, global hooks, background service or live-project enrollment were added. Paperclip remained paused with its allowance closed at two of three starts.
 
-One material gap remains: the synthetic ErrorOccurred followed by Stop was retained in the timeline but appeared as Waiting, not Error. This observation does not qualify real CLI crash, scheduled failure, stalled-run or alert behavior. A bounded native-hook capture and failure-escalation test is the next qualification step. The trial qualifies local viewing and event plumbing only; it is not a live Paperclip subscription, a Briefing health integration, or command authority over other projects. Detailed records and the installation remain machine-local.
+The initial synthetic ErrorOccurred followed by Stop was retained in the timeline but appeared as Waiting, not Error. That trial qualified viewing and event plumbing only. The later native trial below adds a scoped process-exit observer; it does not establish automatic failure classification from hooks alone. Detailed records and installation remain machine-local.
+
+### Native hook and controlled-failure trial
+
+A separate fresh three-run allowance covered real native Claude and Codex sessions in fictional Mac workspaces. Claude produced the text and Codex reviewed the actual output with PASS. Both emitted real SessionStart, UserPromptSubmit, Stop and SessionEnd events, and the captured result text matched their CLI output. The third run was an explicit fault injection: after native hooks confirmed Working, the runner verified ownership and terminated only its own Codex child process. All three starts passed through the existing capped spawn path. The allowance is closed at three; a non-model recovery probe was refused before spawn, and no recovery model ran.
+
+The actual failed exit was escalated through a trial-local observer using AgentPulse's pinned internal failure service and native broadcast. The browser's Error view updated without a reload, and the failed record survived a server restart. This qualifies that controlled observer path, not hook-only failure detection or an upstream AgentPulse feature. Global hook/settings files and the prior closed Paperclip allowance were verified unchanged. The hook trial called the shared capped runner directly; Paperclip's agents were not resumed and adapter-level hook integration was not tested.
+
+No live project, supervisor, global hook, external notification or Windows host was enrolled. The deliberately failed session remains labeled for inspection; no trial model process is running. Broader crash/stall detection, scheduled failures, unattended recovery, durable Briefing integration and general adoption remain future qualification work. Implementation, native session mappings, logs and evidence stay machine-local.
 
 ### Resume the round-trip pilot
 
