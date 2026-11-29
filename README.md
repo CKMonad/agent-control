@@ -78,11 +78,25 @@ One material gap remains: the synthetic ErrorOccurred followed by Stop was retai
 
 The first trial uses two chats and one fictional opening-choice record. Mac Codex is master and Windows Claude Code is the lead. The lead owns the record in a separately approved private Git repo. A local rehearsal verified that a published decision travels through Git, a resolved request drops out of the attention queue, and a failed fetch leaves the last verified revision available. Mac Codex fetched the seeded open choice from the private repo. The owner’s decision in Windows Claude and the return to Mac Codex remain to be tested.
 
+Windows preparation verified 2026-11-29: the dedicated fictional pilot checkout is ready, its decision record is still open, and a machine-local lead handoff has been prepared from the original setup instructions. No Claude lead session was started and no decision was recorded or published during preparation. Next: open the dedicated Windows Claude lead chat, give the decision there, then test Mac readback and failed-refresh reporting. The Mac runtime was not rechecked by this Windows preparation.
+
 1. When Windows is available, open a dedicated Claude Code lead chat. Use the private pilot repository and local setup instructions supplied by the owner. Have the lead read the open choice and wait for the owner’s direction.
 2. The owner gives a choice, a constraint, and an optional idea directly to the lead. The lead records the choice and constraint, keeps the idea exploratory, resolves the request, and publishes the updated fictional record.
 3. The owner returns to Mac master and asks “Where are we?” Master fetches the record, reports the decision and constraint, explains what remains exploratory, and drops the resolved request. The owner should only give the decision once. Then simulate a failed refresh and check that master reports its last verified revision and what it could not check.
 
 This first trial exercises the [owner round trip](examples/project-round-trip.md). A later run can swap provider roles on the two machines. Worker acknowledgment, competing master entry points, safe interruption, and missed-run reporting still need their own tests before live adoption.
+
+### Planned: consolidate into this repository
+
+The owner decided on 2026-11-29 to consolidate after the round trip completes: design for the owner's real workflow in this single private repository, and later extract a generic public version as a fresh, history-free copy rather than a fork (a fork would carry private records in its history). Until the round trip finishes, the pilot record stays in its separate private store, because Mac master already fetches from there.
+
+After the round trip:
+
+1. Move the pilot record into a records folder here and archive the separate pilot store. Mac master and the Windows lead then use this repository.
+2. Replace the public-safe rule in `AGENTS.md`, and the separate-store wording in this README, the template and `REVIEW.md`, with "private; generic version extracted later".
+3. Amend charter §5, which says that real records belong in separately approved private stores. As a charter amendment, this needs the owner's explicit approval of the specific wording before it is applied.
+
+Machine paths and real session identifiers stay in machine-local mappings either way.
 
 ### Draft v0.3
 
