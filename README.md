@@ -49,7 +49,7 @@ Keep explanations accessible to readers without an engineering background. Techn
 
 ## Current checkpoint
 
-Last verified: 2026-11-29. The fictional Paperclip clean live retest remains closed at two of three starts. The separate direct native-hook trial and subsequent Paperclip-adapter trial each closed at three of three provider starts. Adapter-driven controlled-failure escalation reached AgentPulse's live Error view, but normal Codex completion-hook capture still needs a retest after a runtime-home repair. Both Paperclip agents are paused with no active runs. The Windows leg remains pending.
+Last verified: 2026-11-29. The fictional Paperclip clean live retest remains closed at two of three starts. The separate direct native-hook trial and subsequent Paperclip-adapter trial each closed at three of three provider starts. Adapter-driven controlled-failure escalation reached AgentPulse's live Error view, but normal Codex completion-hook capture still needs a retest after a runtime-home repair. Both Paperclip agents are paused with no active runs. The Windows leg of the round-trip pilot passed on 2026-11-29 (see below). Consolidation into this repository is now unblocked, and draft v0.4 awaits the owner's review.
 
 An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. Subsequent bounded trials exercised real native CLI hooks and controlled failure observers, including Paperclip's actual adapters. General unattended failure detection and alerts remain unqualified; see the findings below.
 
@@ -92,6 +92,8 @@ The normal Codex review emitted no captured hooks: Paperclip generated an isolat
 
 ### Resume the round-trip pilot
 
+**Result (2026-11-29): passed.** The owner gave the decision once on Windows; the Windows Claude Code lead recorded the choice and constraint, resolved the request and published the record. Mac Briefing and Codex master then read it back without the owner restating it. The owner waived the failed-refresh check. Findings: the record format was undocumented, so the lead's first status value was rejected until a format document was added; master did not name the revision it checked; and the decision was relayed to the lead through another owner session rather than given to the lead directly. The steps below are kept as the record of what was tested.
+
 The first trial uses two chats and one fictional opening-choice record. Mac Codex is master and Windows Claude Code is the lead. The lead owns the record in a separately approved private Git repo. A local rehearsal verified that a published decision travels through Git, a resolved request drops out of the attention queue, and a failed fetch leaves the last verified revision available. Mac Codex fetched the seeded open choice from the private repo. The owner’s decision in Windows Claude and the return to Mac Codex remain to be tested.
 
 Windows preparation verified 2026-11-29: the dedicated fictional pilot checkout is ready, its decision record is still open, and a machine-local lead handoff has been prepared from the original setup instructions. No Claude lead session was started and no decision was recorded or published during preparation. Next: open the dedicated Windows Claude lead chat, give the decision there, then test Mac readback and failed-refresh reporting. The Mac runtime was not rechecked by this Windows preparation.
@@ -104,7 +106,7 @@ This first trial exercises the [owner round trip](examples/project-round-trip.md
 
 ### Planned: consolidate into this repository
 
-The owner decided on 2026-11-29 to consolidate after the round trip completes: design for the owner's real workflow in this single private repository, and later extract a generic public version as a fresh, history-free copy rather than a fork (a fork would carry private records in its history). Until the round trip finishes, the pilot record stays in its separate private store, because Mac master already fetches from there.
+The owner decided on 2026-11-29 to consolidate after the round trip completes: design for the owner's real workflow in this single private repository, and later extract a generic public version as a fresh, history-free copy rather than a fork (a fork would carry private records in its history). The round trip has finished, so the steps below can start; the pilot record stays in its separate private store until step 1 moves it.
 
 After the round trip:
 
@@ -113,6 +115,12 @@ After the round trip:
 3. Amend charter §5, which says that real records belong in separately approved private stores. As a charter amendment, this needs the owner's explicit approval of the specific wording before it is applied.
 
 Machine paths and real session identifiers stay in machine-local mappings either way.
+
+### Draft v0.4 (proposed, not approved)
+
+Draft v0.4 proposes **acting from the pane** ([charter §3](CHARTER.md#acting-from-the-pane), visual guide). Any entry point, chat tools included, may show the pane as read-only status. From it, the owner may hand an item to the project's lead as a drafted message or brief that the owner sends, or confirm one allow-listed, local, reversible action at a time. Widening the allow-list needs a standing approval (§9). The owner has not approved this wording, and no review covers it.
+
+A read-only chat entry point to the owner's local Briefing now exists outside this repository. It shows status only; no actions are implemented.
 
 ### Draft v0.3
 

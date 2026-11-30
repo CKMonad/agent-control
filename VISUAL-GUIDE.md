@@ -24,6 +24,8 @@ You can open master from whatever you have at hand: the Claude or Codex app on y
 
 **The project session is where you work with its lead.** In the proposed task view, each bubble represents a task with its purpose, dependencies, owner, instructions and acceptance check. Editing a bubble changes the owning task record; the lead must acknowledge the change before affected execution proceeds. That editor is still a proposal.
 
+**You can also ask from a chat (proposed).** In Claude or Codex, you could ask "what needs me?" and get the same Briefing. When you want something done, the chat writes a note to the project's lead for you to send, or runs a small, safe step such as a status refresh once you've said yes to that step. Anything bigger still goes through the project's lead. This part is a draft you haven't approved yet.
+
 **The project record carries the thread.** Master and the lead catch up from recorded direction and evidence. Underneath, a run gate enforces the approved scope and allowance before each model start, including automatic recovery. An agent returning text makes a result available for review; checked evidence and the required judgment establish completion.
 
 The current fictional Mac trial exercises only a small part of this picture. Paperclip holds its local task records, and Briefing reads them. The Git decision pilot is still separate. Windows execution, the task bubble editor and AgentPulse are pending. AgentPulse would supply health signals to Briefing; it would not replace project ownership or the run gate.

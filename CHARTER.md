@@ -56,6 +56,17 @@ The pane is derived from project records (§5); it holds pointers, status, and t
 
 Technical disagreements within delegated authority belong to the lead and reviewer. The owner may enter any project directly; master is not a required relay.
 
+### Acting from the pane
+
+*Proposed in draft v0.4; not yet approved by the owner.*
+
+The pane can be read in a chat as well as on a page: an entry point may expose the same view to Claude or Codex as read-only status tools. Reading it that way grants no role or permission (§2). An entry point may also offer two kinds of action on what it shows, and both start in the owner's own session:
+
+- **Handoff.** The entry point drafts a message or session brief for the project's lead, or opens that lead's session, carrying the item, its context, and the owner's own words. The owner sends it, and the lead acts under its project's existing authority. A draft carries no authority. Only the owner's quoted words carry a decision, and another agent's message never stands in for them (§9).
+- **Owner-confirmed actions.** A short allow-list of local, reversible actions the entry point may run after the owner confirms each one. Examples include refreshing status, fetching a project's repository, rewriting this machine's status snapshot, or opening a session for a named project. Each confirmation covers one action. Anything not on the list, or with heightened security risk (§9), goes to the project's lead and its normal approvals.
+
+The allow-list is part of the preference record (§10). Adding an action to it, or letting one run without per-action confirmation, needs a standing approval under graduated autonomy (§9). Each action an entry point runs is recorded with the owner's confirmation and the entry point it came from, so the pane can show what was done and from where. Directing a project's work stays with its lead: the pane routes the owner's direction, it does not replace the lead.
+
 ## 4. Decisions and continuity
 
 Project leads durably record consequential decisions made in their sessions, including:
