@@ -10,6 +10,8 @@
 
 The interface supplies a verified link to that project's own session. The owner follows it and talks directly to the lead.
 
+*Under draft v0.5 (proposed),* the same item is one row in the domain's decision queue. For example: `Q-014 · game lead · Direction · Which opening: A or B? · Recommended: A · Default: hold the opening work · Deadline: none`. Because the choice is Direction, the owner could also answer "Q-014: A, keep the danger" from master, and master would forward those exact words to the lead. Visiting the lead, as below, is still the richer path when the owner wants to see the comparison first.
+
 ## 2. The owner makes a project decision
 
 **Project lead:** Version A gives you a strong ability immediately. Version B builds toward an early victory. Here are the playable comparisons and checks. I recommend A, but the pacing judgment is yours.

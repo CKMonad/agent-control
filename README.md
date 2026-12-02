@@ -49,7 +49,7 @@ Keep explanations accessible to readers without an engineering background. Techn
 
 ## Current checkpoint
 
-Last verified: 2026-11-30. The normal Codex adapter completion retest passed under a fresh allowance, closed at one of three provider starts with no recovery provider run. All four native lifecycle hooks arrived, Stop text matched the actual adapter result, and the task transferred to the local review owner. AgentPulse's Completed view updated without a reload and persisted after restart. Both Paperclip agents are paused with no active runs. The Windows round-trip result and proposed, unapproved draft v0.4 from the concurrent update are preserved below.
+Last verified: 2026-12-01. Draft v0.5 (proposed, unapproved) rebases the design on a live work-domain master; see "Draft v0.5" below. The normal Codex adapter completion retest passed under a fresh allowance, closed at one of three provider starts with no recovery provider run. All four native lifecycle hooks arrived, Stop text matched the actual adapter result, and the task transferred to the local review owner. AgentPulse's Completed view updated without a reload and persisted after restart. Both Paperclip agents are paused with no active runs. The Windows round-trip result and proposed, unapproved draft v0.4 from the concurrent update are preserved below.
 
 An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. Subsequent bounded trials exercised real native CLI hooks and controlled failure observers, including Paperclip's actual adapters. General unattended failure detection and alerts remain unqualified; see the findings below.
 
@@ -124,9 +124,22 @@ After the round trip:
 
 Machine paths and real session identifiers stay in machine-local mappings either way.
 
+### Draft v0.5: reorientation from field practice (proposed, not approved, 2026-12-01)
+
+A live master session in one of the owner's work domains has run for two weeks under its own written procedure. It is ahead of this charter in practice: [field learnings](research/field-learnings-2026-12.md). Draft v0.5 rebases the design on it rather than extending the abstract pane. The charter sections are §2 "Tiers of sessions", §3 "The decision queue", "Sweeps, routing and roll call" and "Direction and execution" (which revises v0.4), the fan-out budget in §6, failure reporting and "Session lifecycle" in §8. The visual guide, template and worked example carry matching proposed notes. The six points:
+
+1. **Name the hierarchy:** Command Center (owner-wide) → domain master → standing lane or project lead → task sessions that save and archive.
+2. **Make the decision queue the owner's interface:** one writer, stable IDs, Direction vs Execute, a default when nobody answers, deadlines, answers by ID. The Briefing becomes the health view beside it.
+3. **Approval:** a master relays direction, and Execute approval happens only in the owning session. This reframes v0.4.
+4. **Session lifecycle:** archive criteria, confirmed handover, compaction restart, trim after three quiet days.
+5. **Failure reporting and fan-out budgets:** scheduled runs message the master and notify the owner, and broadcast and roll-call costs count against the usage budget.
+6. **Apply it to the personal domain:** the Command Center seat runs sweeps, a queue and a roll call for personal projects, and shows the work domain's queue as counts.
+
+None of this is approved; each charter change needs the owner's approval of its wording. No independent review covers v0.5.
+
 ### Draft v0.4 (proposed, not approved)
 
-Draft v0.4 proposes **acting from the pane** ([charter §3](CHARTER.md#acting-from-the-pane), visual guide). Any entry point, chat tools included, may show the pane as read-only status. From it, the owner may hand an item to the project's lead as a drafted message or brief that the owner sends, or confirm one allow-listed, local, reversible action at a time. Widening the allow-list needs a standing approval (§9). The owner has not approved this wording, and no review covers it.
+Draft v0.4 proposed **acting from the pane** (visual guide; now [charter §3 "Direction and execution"](CHARTER.md#direction-and-execution), revised by v0.5). Any entry point, chat tools included, may show the pane as read-only status. From it, the owner may hand an item to the project's lead as a drafted message or brief that the owner sends, or confirm one allow-listed, local, reversible action at a time. Widening the allow-list needs a standing approval (§9). The owner has not approved this wording, and no review covers it.
 
 A read-only chat entry point to the owner's local Briefing now exists outside this repository. It shows status only; no actions are implemented.
 
@@ -144,8 +157,8 @@ The owner approved the v0.3 wording as the working design on 2026-11-28 (revisio
 
 ### Remaining questions
 
-- **Usage budgets** for unattended and cloud work, per host and provider.
-- **Notification route** for urgent blocked approvals while the owner is away from the desk.
+- **Usage budgets** for unattended and cloud work, per host and provider. Draft v0.5 adds fan-out (messages per sweep, roll call or broadcast) as a budget dimension; the numbers are still open.
+- **Notification route** for urgent blocked approvals while the owner is away from the desk. Draft v0.5's failure step (message the master and push-notify the owner) is on a one-week trial in the work domain; it is a candidate answer, not yet settled.
 
 ### Further design work
 

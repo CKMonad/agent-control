@@ -1,6 +1,6 @@
 # Master Control Charter
 
-**Status:** Draft v0.3 — wording approved by the owner on 2026-11-28 (revision `e17f7e4`); not activated.
+**Status:** Draft v0.3 — wording approved by the owner on 2026-11-28 (revision `e17f7e4`); not activated. Sections marked *draft v0.4* or *draft v0.5* are proposals the owner has not approved. Draft v0.5 rebases the design on a master session already running in one work domain ([field learnings](research/field-learnings-2026-12.md)).
 
 **Scope:** Every project where the owner uses agents or harnesses, work and personal, across providers and machines.
 
@@ -38,6 +38,23 @@ Each project and assignment has one declared execution owner. Master sessions on
 
 Sessions receive roles explicitly. Loading shared instructions does not make every session a master.
 
+### Tiers of sessions
+
+*Proposed in draft v0.5; not yet approved by the owner.*
+
+Sessions form a hierarchy. Each tier owns something different, and each item has exactly one owner at a time:
+
+| Tier | Owns | Lifespan |
+| --- | --- | --- |
+| **Command Center** | The owner's cross-domain view: priorities, attention across domains, and the owner layer (§5a). One per owner. On each machine it is a seat in the same organization, not a competing master (§2). | Standing |
+| **Domain master** | A domain's inputs, routing, decision queue (§3) and roll call. One per domain that needs one. | Standing |
+| **Lead** | One project, or one standing lane of a job (for example press, events or security in a work domain). It owns the lane's records and paths, and starts task sessions. It does not do task work itself unless the project is small (§2). | Standing |
+| **Task session** | One job, started by its lead. It saves its outcome, reports one line to its lead, and is archived (§8). | Ends with the job |
+
+A domain without its own master, such as the personal domain while it is small, is mastered by the Command Center, which then runs that domain's sweep, queue and roll call. Inbound items route to the lead that owns them, never straight to a task session; a master starts a task session itself only when no lead owns the item, and names the lead that adopts it.
+
+The Command Center shows each domain master's queue and health as pointers and counts (§5a). It does not take over a domain master's routing.
+
 ## 3. The owner's interface
 
 Master Control surfaces:
@@ -56,16 +73,51 @@ The pane is derived from project records (§5); it holds pointers, status, and t
 
 Technical disagreements within delegated authority belong to the lead and reviewer. The owner may enter any project directly; master is not a required relay.
 
-### Acting from the pane
+### The decision queue
 
-*Proposed in draft v0.4; not yet approved by the owner.*
+*Proposed in draft v0.5; not yet approved by the owner.*
 
-The pane can be read in a chat as well as on a page: an entry point may expose the same view to Claude or Codex as read-only status tools. Reading it that way grants no role or permission (§2). An entry point may also offer two kinds of action on what it shows, and both start in the owner's own session:
+The owner acts on one **decision queue** per domain master (§2), not on the pane. The pane becomes the health view beside it: repository state, freshness, gaps and failures. The queue is the attention queue of §5, made concrete:
 
-- **Handoff.** The entry point drafts a message or session brief for the project's lead, or opens that lead's session, carrying the item, its context, and the owner's own words. The owner sends it, and the lead acts under its project's existing authority. A draft carries no authority. Only the owner's quoted words carry a decision, and another agent's message never stands in for them (§9).
-- **Owner-confirmed actions.** A short allow-list of local, reversible actions the entry point may run after the owner confirms each one. Examples include refreshing status, fetching a project's repository, rewriting this machine's status snapshot, or opening a session for a named project. Each confirmation covers one action. Anything not on the list, or with heightened security risk (§9), goes to the project's lead and its normal approvals.
+- **One writer.** Only the domain master writes its queue. A session that needs the owner sends the master its question once, directly, without relaying it through its lead. A parent or any other session that sees the question leaves it alone.
+- **One row per decision.** Each row has a stable ID that is never reused, and records: the owning session; the kind (**Direction**, **Execute** or both); the question, worded so the owner can answer it cold; the recommendation; the default if nobody answers; the deadline; when it was asked; and when its owner last confirmed it is still open. The default for anything Execute is to hold.
+- **Decisions only.** Work to do goes in the owning record, not the queue.
+- **Answers by ID.** The owner answers by ID. If the owner answers by position or with a bare "yes", the master maps it against the exact list it last showed and asks when the mapping is uncertain. The master forwards each Direction answer to the owning session with the owner's words quoted, and closes the row when the owner of the work acknowledges it or reports the action done or dropped.
+- **Validated.** A check runs after every edit: well-formed rows, known kinds and statuses, real dates, a hold default on Execute rows, and warnings for rows without a recommendation, rows nobody has confirmed lately, and answers not yet acknowledged.
+- **Most urgent first.** The brief shows overdue rows, then deadlines, then the oldest. A question with a deadline under a day that the master has not confirmed receiving goes straight to the owner in the owning session.
 
-The allow-list is part of the preference record (§10). Adding an action to it, or letting one run without per-action confirmation, needs a standing approval under graduated autonomy (§9). Each action an entry point runs is recorded with the owner's confirmation and the entry point it came from, so the pane can show what was done and from where. Directing a project's work stays with its lead: the pane routes the owner's direction, it does not replace the lead.
+The Command Center shows every domain's queue: in full for domains it masters, as counts and pointers for others (§5a).
+
+### Sweeps, routing and roll call
+
+*Proposed in draft v0.5; not yet approved by the owner.*
+
+A master is driven by inputs, not only by project records. On a schedule, not only when the owner asks, it sweeps the inputs its domain allows (calendar, mail, chat mentions and group chats, meeting notes), then:
+
+1. Forwards each item to the lead that owns it, with the facts and source references, restating that nothing is sent without the owner's approval.
+2. Raises only unowned items, with a one-line list of what went where.
+3. Checks repository health for the domain's projects and any failed scheduled runs (§8), and names the owner of anything uncommitted or unpushed. The check never commits, pushes or discards anything itself.
+4. Once a day, runs a **roll call**: every standing lead reports what changed in its lane and what needs the owner. A lead that does not answer is listed as "no report", so the gap shows.
+5. Keeps a **roster** of leads, with the paths and records each owns, plus cross-lane findings recorded as pointers to their source. Every session reads it at the start of a task.
+6. Raises a lead with nothing new for three days as a **trim candidate**: archive it, fold its lane into another, or keep it. Only the owner decides.
+
+### Direction and execution
+
+*Proposed in draft v0.4 as "Acting from the pane"; revised in draft v0.5. Not yet approved by the owner.*
+
+Owner input comes in two kinds, and they travel differently:
+
+- **Direction:** holds, a choice between options, priorities, or a change to a draft. A master or the Command Center may relay direction, with the owner's words quoted. A relay is coordination, never approval.
+- **Execute:** anything that sends, posts, publishes, schedules, pays, commits, pushes or deletes. The owner approves it in the session that holds the work, naming the action and the version reviewed. A relayed message, a queue option or another agent's report never stands in for that approval (§9). Permanent deletion stays the owner's to run.
+
+Within work the owner asked for, sessions draft without asking first: in chat, in the repository, or as an unsent draft in an external tool where that tool's rules and existing approval allow it. They ask only for the action that needs the owner.
+
+The pane and queue can be read in a chat as well as on a page: an entry point may expose them to Claude or Codex as read-only status tools. Reading them that way grants no role or permission (§2). From them, the owner may:
+
+- **Hand off:** the entry point drafts a message or session brief for the owning lead, or opens that lead's session, carrying the item and the owner's own words. The owner sends it, and the lead acts under its existing authority.
+- **Confirm owner actions:** a short allow-list of local, reversible actions the entry point may run after the owner confirms each one, such as refreshing status, fetching a repository, rewriting this machine's status snapshot, or opening a session for a named project. Each confirmation covers one action.
+
+The allow-list is part of the preference record (§10). Adding to it, or letting an action run without per-action confirmation, needs a standing approval (§9). Each action is recorded with the owner's confirmation and where it came from. Directing a project's work stays with its lead.
 
 ## 4. Decisions and continuity
 
@@ -134,6 +186,8 @@ Work may run in the background without an open owner session. Unattended work is
 
 Each assignment records the hosts and providers approved to run it, including any cloud sessions, with the data, tools, and usage budget allowed on each. Approval to run elsewhere is a precondition, not a transfer of ownership: moving work off its current host needs a recorded handoff from the current execution owner (§2), or the owner's explicit release with the old assignment fenced (§8). Work with no approved host available waits, and the pane shows it as waiting for that host, not as stalled.
 
+Usage budgets also count **fan-out** (*draft v0.5*): every broadcast, roll call or sweep message costs a turn in each session it reaches. A routine that messages many sessions runs as rarely as its purpose allows; for example, the roll call is once a day while routing runs on every sweep. Match each job's model and effort to the job.
+
 Unattended work uses the checkpoints in §7, counts against declared usage limits, and records attempts and outcomes (§8). If two parties may act on the same scope, such as the owner opening a project while a background worker is editing it, the assignment record names the owner of each scope before either proceeds.
 
 ## 7. Pstack verification and review
@@ -173,6 +227,8 @@ Verification names the observed result and its limits. Format validation does no
 
 Scheduled work records attempts, outcomes, and failures. Reconcile missed runs when a host returns. A sleeping or unreachable machine must not appear healthy merely because no error arrived.
 
+**Failures are reported, not just logged** (*draft v0.5*). Every scheduled task ends with a failure step: if it cannot do its job, it does not retry anything that sends or posts. Instead it messages its domain master with the task name and a one-line reason, notifies the owner on the approved urgent route, and ends with "FAILED: <reason>". A failure that appears only in run history does not count as reported. The master records each failure as a queue row or an open work item.
+
 Each unattended assignment declares a **no-progress limit**. The clock starts when an approved host accepts a run and resets whenever the run records progress; time spent waiting for an approved host, or on a host that has become unreachable, does not count. A run is **stalled** when it waits for input nobody can provide or reaches its no-progress limit: stop or suspend it, preserve its state, and raise it in the pane as an exception naming what it was waiting on. Non-interactive launches close standard input or supply it explicitly, so a run cannot wait on a prompt no one will see. Work waiting for a host is shown as waiting; a run on an unreachable host is shown as unreachable; neither is stalled.
 
 Workers can continue bounded, authorized work while master is unavailable. Decisions outside that authority wait or use the established urgent escalation route. An agent must have a proactive route to raise urgent decisions; it cannot depend solely on the owner requesting a status update.
@@ -180,6 +236,22 @@ Workers can continue bounded, authorized work while master is unavailable. Decis
 Reassignment requires checking the original worker's state and preserving its work. An unreachable assignment remains reserved until safely reconciled.
 
 If safe reconciliation is impossible, only the owner may explicitly release the reservation. Record the release, unrecovered work, and risks of the old host returning. A release does not authorize concurrent conflicting execution: fence the old assignment or use an isolated scope before new work can conflict with it. Otherwise retain the conflict as blocked.
+
+### Session lifecycle
+
+*Proposed in draft v0.5; not yet approved by the owner.*
+
+A finished session left open clutters the owner's view and costs a turn whenever a broadcast reaches it. A session can be archived when:
+
+1. Its outcome is written in the record that owns it.
+2. Everything still pending, including open questions, follow-ups, owned paths and the identifiers of unpushed commits, is handed to a named standing session, and that session confirms it has them.
+3. It is not running and holds no draft saved nowhere else.
+
+Unpushed commits do not block archiving once a standing session has taken them over. Archiving is reversible and counts as direction: on request or weekly, the master offers an "Archive?" batch, one line per session saying what went to whom, and the owner's yes is enough. Scheduled one-off runs archive themselves after confirming their result; a failed run stays open and goes to the queue.
+
+Standing sessions (Command Center, domain masters, leads) are not archived this way, except after a trim check (§3) with the owner's yes. When one has compacted and starts losing context (repeating questions or missing its own past work), it writes its state to its owning record and the owner starts a fresh one.
+
+Code follows the same rule: everything lives on the main branch. A branch or worktree exists only while something is being developed on it, and is merged (with the owner's review where the project's release rules require it) and removed when that work is saved. Work is never discarded to get there: it is committed and pushed on its branch first.
 
 ## 9. Authority and privacy
 

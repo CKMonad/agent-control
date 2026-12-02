@@ -26,6 +26,8 @@ You can open master from whatever you have at hand: the Claude or Codex app on y
 
 **You can also ask from a chat (proposed).** In Claude or Codex, you could ask "what needs me?" and get the same Briefing. When you want something done, the chat writes a note to the project's lead for you to send, or runs a small, safe step such as a status refresh once you've said yes to that step. Anything bigger still goes through the project's lead. This part is a draft you haven't approved yet.
 
+**Your to-do list is one list of decisions (proposed, draft v0.5).** Each area of your life with its own master keeps one numbered list of the questions only you can answer. Every question shows what's recommended, what happens if you don't answer, and any deadline. Anything that would send, post, pay or delete waits for you by default. You answer by number, and each question reaches you once, however many agents are involved. Briefing sits next to the list and shows whether the projects are healthy. This part is a draft you haven't approved yet.
+
 **The project record carries the thread.** Master and the lead catch up from recorded direction and evidence. Underneath, a run gate enforces the approved scope and allowance before each model start, including automatic recovery. An agent returning text makes a result available for review; checked evidence and the required judgment establish completion.
 
 The current fictional Mac trial exercises only a small part of this picture. Paperclip holds its local task records, and Briefing reads them. The Git decision pilot is still separate. Windows execution, the task bubble editor and AgentPulse are pending. AgentPulse would supply health signals to Briefing; it would not replace project ownership or the run gate.
@@ -43,6 +45,18 @@ The current fictional Mac trial exercises only a small part of this picture. Pap
 | **Second reviewer** | Check the work in a separate agent session. Codex and Claude are the preferred pair for this draft, where access is approved. |
 
 You can visit any project. You do not have to send every conversation through master control.
+
+**In practice there are four layers (proposed, draft v0.5).**
+- **The command center** is your one overall view across work and personal life.
+- **Each area that needs it** gets its own master. For example, a job can have a master that reads your calendar, mail and chats twice a day and sends each item to whoever owns it.
+- **A standing lead** owns each project, or each part of a job such as press or events.
+- **For each piece of work**, the lead starts a short-lived session that saves what it did, reports back, and is put away.
+
+Small areas, like personal projects today, can be run straight from the command center.
+
+Once a day, the leads report what changed. A lead with nothing new for three days is suggested for closing, but only you decide. When something scheduled fails, you hear about it rather than having to find it in a log.
+
+**Two kinds of answers (proposed, draft v0.5).** A master can pass on your *direction*: a choice, a hold, a priority or a change to a draft. Anything that *acts*, such as sending, posting, publishing, paying, committing or deleting, you approve in the session doing that work, after seeing what it will do. Agents draft freely within work you asked for, and ask you only for the step that acts.
 
 ## What does a normal day look like?
 

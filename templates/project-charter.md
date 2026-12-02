@@ -42,6 +42,8 @@ The lead records consequential decisions, rationale, owner-source references alo
 - How affected workers detect superseded direction: <mechanism>
 - Freshness limit and unavailable-state behavior: <limits>
 - Urgent escalation route: <route and triggers>
+- Domain master and decision queue (*draft v0.5*): <which master owns routing for this project; questions go to its queue once, as Direction or Execute, with a recommendation, a default if unanswered (hold for Execute) and any deadline>
+- Lanes and task sessions (*draft v0.5*): <standing lead or lanes, the paths and records each owns (for the roster), and how task sessions report and are archived>
 
 If these mechanisms are unqualified, mark them unverified and keep the project unenrolled.
 
@@ -82,7 +84,8 @@ Store the completed charter and operational records in the project's approved pr
 
 Surface decisions, results ready to experience, and exceptions. Before calling work complete, check its effect and distinguish observed facts from worker reports.
 
-- Scheduled work and failure reporting, if any: <mechanism or none>
+- Scheduled work and failure reporting, if any: <mechanism or none; under draft v0.5 each scheduled task messages its domain master and notifies the owner on failure>
+- Roll call and fan-out cost (*draft v0.5*): <how often this lead reports in, and the message budget for sweeps or broadcasts that reach it>
 - Review repeated corrections and attention costs at: <appropriate milestone>
 - Proposed improvement and how to assess it: <evidence-based change>
 - Pilot measures, if this project is in a pilot (master charter §10): measurement window <dates or milestone>; event-count source <where each instance is recorded>; baseline or comparison <first half vs second half, or recorded baseline>; targets for context restated <rate> and useful attention <rate>
