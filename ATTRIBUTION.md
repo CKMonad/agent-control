@@ -51,4 +51,4 @@ These links credit influences. They are not dependencies or endorsements.
 
 ## Repository licensing status
 
-This repository remains a private draft. No license for its original material has been selected. Choose a suitable license before a public release. Pstack's separate MIT notice remains applicable to its material.
+This repository's original material (documents, diagrams and the Command Center kit) is licensed under the [MIT License](LICENSE). Pstack's separate MIT notice above remains applicable to its material.

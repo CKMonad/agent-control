@@ -109,12 +109,13 @@ Owner input comes in two kinds, and they travel differently:
 
 - **Direction:** holds, a choice between options, priorities, or a change to a draft. A master or the Command Center may relay direction, with the owner's words quoted. A relay is coordination, never approval.
 - **Execute:** anything that sends, posts, publishes, schedules, pays, commits, pushes or deletes. The owner approves it in the session that holds the work, naming the action and the version reviewed. A relayed message, a queue option or another agent's report never stands in for that approval (§9). Permanent deletion stays the owner's to run.
+  *Proposed fix (v0.5 review, 2026-12-01):* the approval may be given fresh, or ahead of time: an Execute action is already approved when an existing permission or a standing approval (§9) names that action and its scope, or when the owner asked for it in that session in so many words (for example, "save session" asks for the commit, push and merge of §8's session lifecycle). Unattended work (§6) runs only actions approved ahead of time this way. Anything else, and every action §9 excludes from standing approvals, needs fresh approval in the owning session.
 
 Within work the owner asked for, sessions draft without asking first: in chat, in the repository, or as an unsent draft in an external tool where that tool's rules and existing approval allow it. They ask only for the action that needs the owner.
 
 The pane and queue can be read in a chat as well as on a page: an entry point may expose them to Claude or Codex as read-only status tools. Reading them that way grants no role or permission (§2). From them, the owner may:
 
-- **Hand off:** the entry point drafts a message or session brief for the owning lead, or opens that lead's session, carrying the item and the owner's own words. The owner sends it, and the lead acts under its existing authority.
+- **Hand off:** the entry point drafts a message or session brief for the owning lead, or opens that lead's session, carrying the item and the owner's own words. The owner sends it, and the lead acts under its existing authority. This is the path for Execute items. Direction may instead be relayed by a master with the owner's words quoted, as above; a hand-off is then optional, for when the owner wants to talk to the lead.
 - **Confirm owner actions:** a short allow-list of local, reversible actions the entry point may run after the owner confirms each one, such as refreshing status, fetching a repository, rewriting this machine's status snapshot, or opening a session for a named project. Each confirmation covers one action.
 
 The allow-list is part of the preference record (§10). Adding to it, or letting an action run without per-action confirmation, needs a standing approval (§9). Each action is recorded with the owner's confirmation and where it came from. Directing a project's work stays with its lead.
@@ -229,6 +230,8 @@ Scheduled work records attempts, outcomes, and failures. Reconcile missed runs w
 
 **Failures are reported, not just logged** (*draft v0.5*). Every scheduled task ends with a failure step: if it cannot do its job, it does not retry anything that sends or posts. Instead it messages its domain master with the task name and a one-line reason, notifies the owner on the approved urgent route, and ends with "FAILED: <reason>". A failure that appears only in run history does not count as reported. The master records each failure as a queue row or an open work item.
 
+*Proposed fix (v0.5 review, 2026-12-01):* a task's own failure step reports only the failures it survives. Crashes, hung runs, sleeping or unreachable hosts and runs that never started are caught independently: every scheduled run records its start and its end where its master can read them, and the master's sweep (§3) raises as failed any run with no recorded end by its deadline, and as missed any expected run with no recorded start. Owner notifications are sent once per task and run. A notification whose route cannot confirm delivery stays in the queue, marked unacknowledged, until the owner sees it. A master that cannot read the run records shows that as a gap, not as health.
+
 Each unattended assignment declares a **no-progress limit**. The clock starts when an approved host accepts a run and resets whenever the run records progress; time spent waiting for an approved host, or on a host that has become unreachable, does not count. A run is **stalled** when it waits for input nobody can provide or reaches its no-progress limit: stop or suspend it, preserve its state, and raise it in the pane as an exception naming what it was waiting on. Non-interactive launches close standard input or supply it explicitly, so a run cannot wait on a prompt no one will see. Work waiting for a host is shown as waiting; a run on an unreachable host is shown as unreachable; neither is stalled.
 
 Workers can continue bounded, authorized work while master is unavailable. Decisions outside that authority wait or use the established urgent escalation route. An agent must have a proactive route to raise urgent decisions; it cannot depend solely on the owner requesting a status update.
@@ -251,7 +254,7 @@ Unpushed commits do not block archiving once a standing session has taken them o
 
 Standing sessions (Command Center, domain masters, leads) are not archived this way, except after a trim check (§3) with the owner's yes. When one has compacted and starts losing context (repeating questions or missing its own past work), it writes its state to its owning record and the owner starts a fresh one.
 
-Code follows the same rule: everything lives on the main branch. A branch or worktree exists only while something is being developed on it, and is merged (with the owner's review where the project's release rules require it) and removed when that work is saved. Work is never discarded to get there: it is committed and pushed on its branch first.
+Code follows the same rule: everything lives on the main branch. A branch or worktree exists only while something is being developed on it, and is merged (with the owner's review where the project's release rules require it) and removed when the owner asks for that work to be saved. That request is the approval for the commit, push and merge (§3). Work is never discarded to get there: it is committed and pushed on its branch first.
 
 ## 9. Authority and privacy
 

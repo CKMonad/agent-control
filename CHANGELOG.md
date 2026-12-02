@@ -1,0 +1,26 @@
+# Changelog
+
+The charter and the Command Center kit are versioned separately. Charter versions are **approved** only when the maintainer approves the specific wording; until then they are **proposed**. Detailed trial history is in [docs/checkpoint.md](docs/checkpoint.md).
+
+## Unreleased
+
+### Command Center kit 0.1.0
+
+- First public version of the read-only Briefing: loopback web page, MCP server (`briefing_state`, `project_status`), and per-machine snapshot writer.
+- Generic configuration: `projects.example.json`, with the sync repository set by `syncRepo` instead of hard-coded.
+- Setup guide for Claude Code and Codex on macOS, Windows and Linux; smoke test.
+
+### Repository
+
+- README rewritten as a front door; trial history moved to `docs/checkpoint.md`.
+- Added CONTRIBUTING, SECURITY, code of conduct, issue and pull request templates, and this changelog.
+
+## Charter
+
+| Version | Date | Status | Summary |
+| --- | --- | --- | --- |
+| v0.5 | 2026-12-01 | Proposed | Tiers of sessions, a decision queue with stable IDs, direction versus execution, sweeps and roll call, session lifecycle, fan-out budgets, failure reporting. |
+| v0.4 | 2026-11-29 | Proposed | Acting from the pane (revised by v0.5). |
+| v0.3 | 2026-11-28 | Approved (wording), not activated | Domain classification, host handoff, stalled work, pilot measures. |
+| v0.2 | 2026-11-27 | Approved (wording), not activated | Owner goals, domains, graduated autonomy, project intake. |
+| v0.1 | 2026-11-27 | Draft | Master charter, project template, worked example, visual guide, attribution. |

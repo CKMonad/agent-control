@@ -4,7 +4,7 @@ Tell your master control agent what matters. It keeps track of your projects, br
 
 You can talk to a lead directly and return to master control without explaining the conversation again.
 
-**This is a draft design. There is no app to install or working service to switch on yet.** The pictures describe how it should work.
+**This is mostly a draft design.** The one piece you can run today is the read-only Command Center Briefing, a status page and chat tool showing what needs you across your projects ([setup guide](command-center/README.md)). Everything else in these pictures describes how it should work, not something to switch on.
 
 ## One place for everything
 

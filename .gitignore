@@ -13,3 +13,7 @@ Thumbs.db
 local/
 private/
 transcripts/
+
+# The Command Center kit is a template: real config and snapshots belong in your own private repo.
+command-center/briefing/projects.json
+command-center/status/

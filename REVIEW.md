@@ -64,3 +64,14 @@ This checks the documentation and its images. It does not qualify an application
 The later owner-facing control center diagram shows Briefing, direct project conversations, durable project records, a run gate covering review and recovery, and the return of checked results. Proposed task editing and later Windows and AgentPulse work are labeled separately from the fictional Mac trial.
 
 The SVG was generated locally, exported to a PNG at twice its dimensions, and visually inspected for clipping, overlap, legibility and arrow clarity. Local image links, SVG XML and Git whitespace were checked. This is local diagram validation only; the earlier independent verdict does not cover the diagram or the trial implementation. The README checkpoint records the trial's remaining live-retest limitation.
+
+## Sharing-readiness review (2026-12-01)
+
+Codex ran a read-only review of revision `b70c55b` (draft v0.5) for newcomer comprehension, repository practice, kit adoptability, leak risk and v0.5 contradictions. It had no access to the then-private Briefing code. Blocking findings and their disposition:
+
+- **Front door:** the README checkpoint mixed trial history with the product. Fixed: new README; history moved to `docs/checkpoint.md`.
+- **Privacy direction:** a planned consolidation would have brought private records into this repository. Resolved: the owner reversed the plan on 2026-12-01.
+- **No usable kit, setup path or license:** fixed by `command-center/` (kit, example config, setup guide, smoke test) and an MIT `LICENSE`.
+- **v0.5 authority rules conflict (§3 vs §6, §8, §9), and failure reporting relies on the failed task (§8):** proposed fixes drafted inline in the charter, not yet approved.
+
+The kit's data contracts (formal schemas) and contributor files were SHOULD-level; contributor files were added. No verdict covers the changes made in response; they need their own review.

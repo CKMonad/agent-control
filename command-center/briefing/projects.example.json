@@ -1,0 +1,23 @@
+{
+  "_note": "Copy to projects.json and edit. One list of projects per machine id (mac, windows or linux; override with COMMAND_CENTER_MACHINE). '~' expands to your home folder. 'paths' lists fallbacks; the first that is a git checkout wins. 'doc' is the status file the Briefing reads for open questions, holds and next actions. 'portfolio' sets each project's group and state once for all machines; state 'fridged' lists a project without raising anything. Add \"domain\": \"work\" for work projects; snapshots carry only counts and state either way.",
+  "syncRepo": "your-github-user/command-center",
+  "groups": ["Command Center", "Side Projects", "Work"],
+  "portfolio": {
+    "command-center": { "group": "Command Center" },
+    "garden-planner": { "group": "Side Projects" },
+    "recipe-site": { "group": "Side Projects" },
+    "client-portal": { "group": "Work", "domain": "work" },
+    "old-experiment": { "state": "fridged" }
+  },
+  "mac": [
+    { "id": "command-center", "name": "Command Center", "path": "~/command-center", "doc": "README.md" },
+    { "id": "garden-planner", "name": "Garden Planner", "path": "~/code/garden-planner", "doc": "docs/CURRENT.md" },
+    { "id": "recipe-site", "name": "Recipe Site", "path": "~/code/recipe-site", "doc": "docs/CURRENT.md" }
+  ],
+  "windows": [
+    { "id": "command-center", "name": "Command Center", "path": "~/code/command-center", "doc": "README.md" },
+    { "id": "client-portal", "name": "Client Portal", "path": "D:\\work\\client-portal", "doc": "docs/CURRENT.md" },
+    { "id": "old-experiment", "name": "Old Experiment", "path": "D:\\code\\old-experiment", "doc": "docs/CURRENT.md" }
+  ],
+  "linux": []
+}
