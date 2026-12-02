@@ -28,7 +28,7 @@ This repository has two parts: a **small working tool** you can run today, and a
 
 Apart from the Command Center kit, this repository contains design documents only. Nothing here installs itself, dispatches agents, grants permissions, or activates a workflow. Existing project rules, privacy requirements, approvals, and resource limits remain in force.
 
-No projects or live sessions are enrolled. No credentials, transcripts, machine paths, or private operational records belong in this initial draft. Git can carry durable direction; it cannot establish whether an agent is currently running.
+One owner-selected real Mac session has a separate machine-local, supervised read-only status entry. No project is enrolled for execution through Agent Control, and the full operating scheme remains inactive. No credentials, transcripts, machine paths, or private operational records belong in this design repository. Git can carry durable direction; it cannot establish whether an agent is currently running.
 
 Keep actual project records, portfolio decisions, fleet views, and enrollment data in separately approved private stores. This potentially public design repository holds only generic blueprints and examples. Local paths and session identifiers stay in machine-local mappings.
 

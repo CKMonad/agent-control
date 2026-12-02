@@ -12,6 +12,8 @@ The charter and the Command Center kit are versioned separately. Charter version
 
 ### Repository
 
+- Recorded the separate supervised read-only Mac intake and reconciled its checkpoint with the v0.5 and kit documentation layout; private runtime and project records remain excluded.
+
 - README rewritten as a front door; trial history moved to `docs/checkpoint.md`.
 - Added CONTRIBUTING, SECURITY, code of conduct, issue and pull request templates, and this changelog.
 
