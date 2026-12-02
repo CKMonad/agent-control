@@ -77,3 +77,13 @@ The procedure addresses findings 1 to 8. Cost is managed explicitly: the roll ca
 - It covers one machine only. Sessions on the other machine aren't in its queue.
 - Its queue isn't visible from the Command Center Briefing. During the 2026-11-30 workday test, the Command Center could only report sessions' last statements, which may be stale.
 - The personal domain has no master doing sweeps, a queue or a roll call. The Command Center seat does this informally.
+
+## Later learnings (2026-12-02)
+
+From the same domain master's next report. Generic only.
+
+- **Archiving a parent archives its finished children.** A child still needed can disappear with it. Check children before archiving a parent, or move them under a standing session first.
+- **Lane state lives in tracked docs,** so any session can be thrown away and a new one picks up from the docs.
+- **One short, shared list of active claims, read in full,** caught four live conflicts on its first day. Findings filtered per lane missed them.
+- **Replace the master daily.** A fresh master each day, started from a small launcher session with a pushed handoff file, costs less than one long session that keeps compacting.
+- **Triggers read the master's current ID from a file.** A scheduled task with a hard-coded session ID breaks the first time the master is replaced.
