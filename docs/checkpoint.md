@@ -2,7 +2,7 @@
 
 This is the resume point for maintainers and agent sessions: trial history, draft status and open questions. Newcomers should start at the [README](../README.md).
 
-Last verified: 2026-12-11. Session closeout preserves the supervised status intake and subsequent planning consultation. The local observation review window has ended; its reader reports unavailable rather than treating the old source as current. No extension or execution activation was performed. A private one-off owner review reminder is set up. Drafts v0.4/v0.5 remain proposals; the small studio workflow below is a recommendation, not an adopted operating contract. Earlier native-hook and adapter trials remain historical evidence, not newly rerun tests.
+Last verified: 2026-12-11. The owner adopted three shared delivery habits for Codex and Claude: outcome-first updates, reconciled authority and verified handoffs. They are implemented in the separate private instruction store, with matching provider wording and local linked-file checks. This is a scoped shared-behavior change; drafts v0.4/v0.5, the broader studio proposal and execution enrolment remain unapproved. The earlier observation window remains ended, with its private owner-review reminder unchanged. Historical hook and adapter trials were not rerun.
 
 An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. Subsequent bounded trials exercised real native CLI hooks and controlled failure observers, including Paperclip's actual adapters. General unattended failure detection and alerts remain unqualified; see the findings below.
 
@@ -26,6 +26,12 @@ The completion-handoff hold is cleared for this fictional local text workflow. F
 The owner selected one existing Mac project chat for status intake on 2026-12-01. The local view surfaces a result for owner judgment, its known check, source revision and document digest, and coordination limits. It deliberately reads the current owning checkout rather than the older worktree attached to the chat. Updating or unavailable sources retain a visibly stale prior view; an unrecognized or expired source shows a gap. This does not establish live runtime health or receipt of a new protocol by the project lead.
 
 Three focused source/freshness checks passed. Local browser checks covered the real status endpoint, Briefing as default, Portfolio one click away, stale-refresh labeling, refused writes and foreign origins, and narrow-screen overflow, with no external browser requests or page errors. No project source, instructions, branch, goal, integration lease or provider setup changed. The session mapping, registration, private project content, implementation and detailed evidence stay machine-local. This is a separate local observation scope, not adoption of the full draft charter or activation of sweeps, a decision queue, roll call or execution.
+
+## Shared delivery habits adopted
+
+On 2026-12-11 the owner explicitly asked to implement outcome-first updates, reconciled authority and verified handoffs across Codex and Claude. The paired instructions in the separate private Command Center now carry identical wording. Updates start with the usable outcome and what remains; permission requests reconcile valid scope and current holds; handoffs require destination source, workspace, ownership and applicable goal continuity to be checked. Immediate owner/safety stops and all existing privacy and execution boundaries remain controlling.
+
+The private instance also records adoption and rollout. Local linked-file parity and preservation of the prior instruction bodies are checked; a push does not establish that another machine or already-running session has read the update. No new cross-session messaging route, executor, goal or broader charter version is activated by these three habits. The rest of the earlier studio recommendations remains proposed.
 
 ## Planning consultation and closeout
 

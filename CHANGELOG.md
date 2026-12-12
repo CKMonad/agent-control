@@ -12,6 +12,8 @@ The charter and the Command Center kit are versioned separately. Charter version
 
 ### Repository
 
+- Recorded the owner-adopted outcome-first reporting, authority reconciliation and verified handoff habits in the separate private instruction store; broader charter proposals remain unapproved.
+
 - Saved the proposed playable-slice studio workflow and recorded expiry of the separate local status-observation window; no execution scope was activated.
 
 - Recorded the separate supervised read-only Mac intake and reconciled its checkpoint with the v0.5 and kit documentation layout; private runtime and project records remain excluded.
