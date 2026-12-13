@@ -2,7 +2,7 @@
 
 This is the resume point for maintainers and agent sessions: trial history, draft status and open questions. Newcomers should start at the [README](../README.md).
 
-Last verified: 2026-12-11. The owner adopted three shared delivery habits for Codex and Claude: outcome-first updates, reconciled authority and verified handoffs. They are implemented in the separate private instruction store, with matching provider wording and local linked-file checks. This is a scoped shared-behavior change; drafts v0.4/v0.5, the broader studio proposal and execution enrolment remain unapproved. The earlier observation window remains ended, with its private owner-review reminder unchanged. Historical hook and adapter trials were not rerun.
+Last verified: 2026-12-12. Saved [game-delivery research](../research/game-delivery-practices.md): exact candidate evidence, invalid verifier fixtures and elapsed validation budgets. These are practical patterns to adapt within each project's existing authority, not charter amendments or a new executor. The owner-adopted shared delivery habits remain in the separate private instruction store. Drafts v0.4/v0.5, the broader studio proposal and execution enrolment remain unapproved. The earlier observation window remains ended; its owner-review reminder was delivered and retired. Historical hook and adapter trials were not rerun.
 
 An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. Subsequent bounded trials exercised real native CLI hooks and controlled failure observers, including Paperclip's actual adapters. General unattended failure detection and alerts remain unqualified; see the findings below.
 
@@ -39,7 +39,13 @@ A planning-only studio consultation recommended retaining the existing project l
 
 Reuse the existing cycle card, decisions, status/index records, worktrees, engine/asset pipeline and read-only Briefing. Measure useful playable deliveries, owner interruptions, repeated explanations and integration rework. This is a proposed pilot shape only; it grants no new authority, changes no existing ownership and does not activate the proposed queue, sweeps, lifecycle automation or executor. Real project policy reports and exact consultation context remain private and local.
 
-The December 11 save checked that the local read-only observation fails closed after its review window. Follow-up asks the owner whether to leave that scope closed or authorize a new observation window, and whether to develop the proposed studio workflow. The reminder itself permits no project action. No fresh real-project runtime state was inferred from earlier reports; those reports retain their original attribution and dates.
+The December 11 save checked that the local read-only observation fails closed after its review window. Its owner-review reminder was delivered on December 12 and retired. No new observation window was authorized. The reminder permitted no project action. No fresh real-project runtime state was inferred from earlier reports; those reports retain their original attribution and dates.
+
+## Game-delivery research saved
+
+The [research note](../research/game-delivery-practices.md) preserves the useful patterns from a review of sixteen r/aigamedev discussions. The first three priorities are an exact-candidate result view, a known-invalid challenge to an existing verifier, and one elapsed budget across validation preparation and execution. Reuse existing project records and process ownership; distinguish preparation, integrated behavior and owner acceptance. Community accounts are self-reported leads, not tool qualifications or benchmarks.
+
+Implementation, session readbacks and integration receipts belong in the relevant private project and private coordination store. A fetched change is not an integrated change; a separate terminal review does not establish receipt by an existing desktop conversation. None of this changes the generic charter, qualifies unattended management or reopens a closed trial allowance.
 
 ## GitHub design sync
 
