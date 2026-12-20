@@ -12,6 +12,9 @@ The charter and the Command Center kit are versioned separately. Charter version
 
 ### Repository
 
+- Added the owner-requested parallel-development direction: bounded specialists working concurrently, one integration owner, explicit write boundaries and serialized shared resources. Updated the charter, guide, project template and fictional example; no executor or new permissions.
+- Independent Codex documentation review returned READY_AS_DRAFT for the parallel-development change, with no blocking findings; recorded its scope and limits in REVIEW.md.
+
 - Saved game-delivery research on exact candidate evidence, invalid verifier fixtures and elapsed validation budgets; recorded the completed observation-review reminder without reopening its scope.
 
 - Recorded the owner-adopted outcome-first reporting, authority reconciliation and verified handoff habits in the separate private instruction store; broader charter proposals remain unapproved.

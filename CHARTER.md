@@ -34,6 +34,22 @@ Success means less time routing messages, reconstructing context, repeating inst
 
 These are responsibilities, not a requirement to keep an agent running for every role. Small projects may have one lead doing the work directly.
 
+### Parallel project teams
+
+*Owner-requested design direction, 2026-12-19. This section implements the request to prefer parallel development for future substantial work. Independent Codex documentation review returned READY_AS_DRAFT; see [scope and limits](REVIEW.md#parallel-development-review-2026-12-19). This does not approve the unrelated v0.4/v0.5 proposals or activate execution.*
+
+For substantial work with separable tasks, the lead plans concurrent specialist assignments rather than doing every task in sequence. The lead owns the outcome, shared interfaces, integration and delivery; specialists own bounded pieces of implementation, design, research or assessment. The lead can implement its own non-overlapping piece while specialists work. A small task, a shared-file conflict or a real dependency can justify solo or sequential work; state that reason rather than treating serial execution as the default.
+
+Use **Team** for temporary specialists around one outcome. Use **Studio** when recurring independent responsibilities justify retaining specialist context; keep that context in the owning project records and stop idle workers. For example, gameplay, interface and art direction can progress together. An art director may brief mockup or modeling specialists when delegation and their tools are authorized. No fixed department roster or always-running fleet is required.
+
+Before concurrent writes, assign each task an observable result, current source, exact owned paths, read-only/shared interfaces, dependencies, acceptance checks and a return point. One writer owns a path at a time. Use disjoint files in the same checkout when safe; use an isolated branch or worktree when a task needs it and project rules permit. The lead alone integrates shared changes. A worker reports changed paths, source/base, evidence, remaining gaps and whether it ran or committed anything; returning text is not proof of integration or working behavior.
+
+Parallelize preparation and implementation; serialize genuine conflicts and scarce execution resources. A single heavy build or interactive desktop may need one owner at a time without stopping independent design, code or review work. Freeze a candidate's inputs while it is building or being verified; other writers use a separate permitted source tree or wait on affected paths. Do not mix a worker's later edits into evidence for the frozen candidate. Resolve interface changes before dependent work continues, while unrelated assignments keep progressing.
+
+The lead inspects the actual changes, applies the project's required independent review, integrates compatible results and checks the resulting artifact or experience. Reconcile changed direction with affected specialists. Judge the approach by delivered outcomes, defects, integration rework and owner effort; concurrent activity and worker counts alone do not establish a speedup. The [parallel-development pattern](research/parallel-development.md) and [project template](templates/project-charter.md#parallel-work-plan) make this concrete.
+
+All specialists and nested delegations share the project's approved providers, disclosure routes, concurrency and usage budgets, host limits and stopping rules. A blocked task does not justify bypassing its gate or freezing independent authorized tasks. This design preference grants no new dispatch, messaging, installation, creative, runtime or publication authority.
+
 Each project and assignment has one declared execution owner. Master sessions on different machines provide access to the same organization; they must reconcile ownership rather than create competing chains of command. An offline host does not transfer its ownership automatically.
 
 Sessions receive roles explicitly. Loading shared instructions does not make every session a master.
@@ -48,7 +64,7 @@ Sessions form a hierarchy. Each tier owns something different, and each item has
 | --- | --- | --- |
 | **Command Center** | The owner's cross-domain view: priorities, attention across domains, and the owner layer (§5a). One per owner. On each machine it is a seat in the same organization, not a competing master (§2). | Standing |
 | **Domain master** | A domain's inputs, routing, decision queue (§3) and roll call. One per domain that needs one. | Standing |
-| **Lead** | One project, or one standing lane of a job (for example press, events or security in a work domain). It owns the lane's records and paths, and starts task sessions. It does not do task work itself unless the project is small (§2). | Standing |
+| **Lead** | One project, or one standing lane of a job (for example press, events or security in a work domain). It owns the lane's records and paths, and starts task sessions. Under the parallel-team direction above, it can also implement a bounded non-overlapping piece while retaining integration responsibility. | Standing |
 | **Task session** | One job, started by its lead. It saves its outcome, reports one line to its lead, and is archived (§8). | Ends with the job |
 
 A domain without its own master, such as the personal domain while it is small, is mastered by the Command Center, which then runs that domain's sweep, queue and roll call. Inbound items route to the lead that owns them, never straight to a task session; a master starts a task session itself only when no lead owns the item, and names the lead that adopts it.

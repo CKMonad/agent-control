@@ -2,7 +2,7 @@
 
 This is the resume point for maintainers and agent sessions: trial history, draft status and open questions. Newcomers should start at the [README](../README.md).
 
-Last verified: 2026-12-12. Saved [game-delivery research](../research/game-delivery-practices.md): exact candidate evidence, invalid verifier fixtures and elapsed validation budgets. These are practical patterns to adapt within each project's existing authority, not charter amendments or a new executor. The owner-adopted shared delivery habits remain in the separate private instruction store. Drafts v0.4/v0.5, the broader studio proposal and execution enrolment remain unapproved. The earlier observation window remains ended; its owner-review reminder was delivered and retired. Historical hook and adapter trials were not rerun.
+Last verified: 2026-12-19. Updated the design at the owner's request to prefer parallel specialist development for substantial separable work, with one integration owner, bounded write ownership and a serialized build/play queue. Current project-owned records and actual specialist returns informed the generic pattern; private project details remain outside this repository. Independent Codex documentation review returned [READY_AS_DRAFT](../REVIEW.md#parallel-development-review-2026-12-19), with no blocking findings. This request does not approve unrelated v0.4/v0.5 proposals or execution enrolment. The owner-adopted shared delivery habits remain in the separate private instruction store. The earlier observation window remains ended; historical hook and adapter trials were not rerun.
 
 An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. Subsequent bounded trials exercised real native CLI hooks and controlled failure observers, including Paperclip's actual adapters. General unattended failure detection and alerts remain unqualified; see the findings below.
 
@@ -35,11 +35,19 @@ The private instance also records adoption and rollout. Local linked-file parity
 
 ## Planning consultation and closeout
 
-A planning-only studio consultation recommended retaining the existing project lead/production integration chain, durable department context in owning documents, and short-lived bounded implementation sessions. Start with gameplay/design and presentation/technical-art responsibilities, one implementation task initially, and independent review of actual changes and delivery evidence. A single playable outcome moves through acceptance definition, path-owned implementation, source review, integration and qualification of the actual candidate before owner judgment. Additional specialist lanes should follow demonstrated workload, not an always-running fleet.
+A prior planning-only studio consultation recommended retaining the existing project lead/production integration chain, durable department context in owning documents, and short-lived bounded implementation sessions. Its conservative suggestion to start with one implementation task is superseded for future substantial separable work by the owner's parallel-development request below. A single usable outcome still moves through acceptance definition, path-owned implementation, applicable source review, integration and qualification of the actual candidate before owner judgment.
 
 Reuse the existing cycle card, decisions, status/index records, worktrees, engine/asset pipeline and read-only Briefing. Measure useful playable deliveries, owner interruptions, repeated explanations and integration rework. This is a proposed pilot shape only; it grants no new authority, changes no existing ownership and does not activate the proposed queue, sweeps, lifecycle automation or executor. Real project policy reports and exact consultation context remain private and local.
 
 The December 11 save checked that the local read-only observation fails closed after its review window. Its owner-review reminder was delivered on December 12 and retired. No new observation window was authorized. The reminder permitted no project action. No fresh real-project runtime state was inferred from earlier reports; those reports retain their original attribution and dates.
+
+## Parallel development direction
+
+On 2026-12-19 the owner asked to use the parallel specialist pattern seen in an active development session for future work. Read-only inspection found concurrent bounded specialist contributions alongside a lead doing integration and runtime checks. This supports describing the operating pattern; it does not establish a measured speedup, universal file isolation or acceptance of every delivered result.
+
+The [charter section](../CHARTER.md#parallel-project-teams), [guide](../VISUAL-GUIDE.md#how-does-the-team-work-in-parallel), [template](../templates/project-charter.md#parallel-work-plan) and [fictional example](../examples/project-round-trip.md#parallel-work-behind-the-visit) now express that direction. The [practical pattern](../research/parallel-development.md) covers independent tasks, exact write ownership, shared interfaces, optional nested specialists, scarce-resource sequencing, reviewed integration and outcome-based evaluation. Small or inseparable work can stay solo. This replaces the earlier serial-first recommendation without adopting a permanent department hierarchy or changing global instructions.
+
+Next maintainer step: use the updated template for the next authorized substantial assignment, and assess the actual integrated result and rework. No new team, messaging routine, project adoption, scheduled follow-up or runtime work was started by this documentation change. The independent documentation review covers this parallel-development change only; earlier verdicts retain their named revision limits. Review-status labels and the scoped review record were updated for closeout.
 
 ## Game-delivery research saved
 
