@@ -46,6 +46,12 @@ The current fictional Mac trial exercises only a small part of this picture. Pap
 
 You can visit any project. You do not have to send every conversation through master control.
 
+Start **Solo** with one lead. Use **Team** for a few independent tasks and
+**Studio** when recurring work needs lasting department owners. Shrink the team
+again when that need passes. One lead owns integration throughout, and
+required checks still apply. Routine tests run in the background where possible.
+Agents leave your apps alone and clean up their own temporary windows.
+
 **In practice there are four layers (proposed, draft v0.5).**
 - **The command center** is your one overall view across work and personal life.
 - **Each area that needs it** gets its own master. For example, a job can have a master that reads your calendar, mail and chats twice a day and sends each item to whoever owns it.
@@ -107,6 +113,11 @@ Mac and Windows entry points should use the same decision records. Answering a q
 | **A problem the team cannot resolve** | “The publishing account needs your sign-in.” |
 
 Routine repairs, progress updates, and conversations between agents stay available when you want them. They should not all become interruptions.
+
+In Briefing, look for **Ready to try** when you want to judge a result.
+Housekeeping folds away separately. **Portfolio** shows the records behind the
+summary. A revision warning means two observations differ. Check the receiving
+machine before assuming it has picked up a change.
 
 ## Does it learn how I work?
 

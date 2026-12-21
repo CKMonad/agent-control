@@ -2,6 +2,17 @@
 
 **Illustrative only. Not a live project report or an implemented capability.**
 
+The game lead started Solo. Two independent opening experiments justified a
+temporary Team. The lead integrated both, kept the review build available and
+closed the test windows it had opened. A Studio would make sense only if the
+project needed continuing department ownership. The lead returns to Solo after
+verifying handoffs. The independent review checkpoint stays in place.
+
+The status record lists the comparison under **Ready to try** and an old
+calendar reminder under **Housekeeping**. A second machine's snapshot shows a
+different revision. The lead labels that copy unverified until its operator
+confirms the reviewed build actually ran there.
+
 ## 1. Master surfaces a useful visit
 
 **Owner:** What needs me?

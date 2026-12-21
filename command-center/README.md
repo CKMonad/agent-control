@@ -75,10 +75,14 @@ Start with one project. Add the rest once it shows up correctly.
 
 The Briefing reads the file named in `doc` (we suggest `docs/CURRENT.md`). It recognises these headings, at level `##` to `####`:
 
-| Heading contains | Shown as |
+| Example heading | Shown as |
 | --- | --- |
-| "Open questions for the owner", "Needs you", "Decision needed" | Needs you |
-| "Hold", "Blocked", "Waiting" | Holds |
+| "Open questions for the owner", "Needs you", "Decision needed" | Decision or action |
+| "Decisions needed" | Decision or action |
+| "Ready to try", "Ready for review" | Result to judge |
+| "Housekeeping", "Waiting on the owner" | Optional follow-up |
+| "Holds and open evidence", "Standing policies" | Rules and evidence |
+| "Blockers", "Hold", "Blocked", "Waiting" | Blocker or hold |
 | "Next actions", "Next steps", "Next" | Next |
 
 Plus one line `Last verified: YYYY-MM-DD`; a date more than 14 days old is flagged. A minimal doc:
@@ -91,12 +95,22 @@ Last verified: 2026-12-01
 ## Open questions for the owner
 - Pick a watering schedule format.
 
+## Ready to try
+- Open Preview and compare the two planting layouts. Which is easier to scan?
+
+## Housekeeping
+- Clear the old reminder.
+
 ## Holds
 - Waiting on the seed catalogue.
 
 ## Next actions
 - Draft the plot editor.
 ```
+
+Use a dedicated **Blockers** heading for work that cannot proceed. A legacy “Owner playtest.” next step appears under Ready to try. Explicit phrases such as “remain held” surface even in mixed evidence notes. Other mixed notes stay in Portfolio. These labels are hints. Read the owning record before acting, especially where a note mixes policies and pending work.
+
+The page and MCP compare the live commit with fresh snapshots for the same active project. Different IDs flag a handoff check. The snapshot cannot prove ancestry or current use. Older snapshots retain their original counts and lack the new categories. A refreshed snapshot still exports only counts and state. Project text is displayed as text and cannot launch apps.
 
 Ask your agents to keep this file current at the end of each session. That habit is what makes the Briefing useful.
 

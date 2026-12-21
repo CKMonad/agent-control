@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:net';
 import assert from 'node:assert/strict';
+import { parseDoc, validateSnapshot } from '../briefing/lib.mjs';
 
 const KIT = dirname(dirname(fileURLToPath(import.meta.url)));
 const tmp = await mkdtemp(join(tmpdir(), 'cc-smoke-'));
@@ -22,11 +23,52 @@ const results = [];
 const check = async (name, fn) => { await fn(); results.push(name); console.log('ok   ' + name); };
 
 try {
+  await check('mixed records keep holds, policies, chores and ready work distinct', async () => {
+    const { sections: s } = parseDoc([
+      '## Next', '1. Owner playtest. Compare the two routes.', '2. Owner chooses a name.',
+      '## Waiting on the owner (outside the repo)', '- Retire an old reminder.',
+      '## Holds and open evidence', '- Run checks in batches.', '- Account changes remain held.',
+      '## Ready to try', '- Second scene: blocked until the editor works.',
+      '## Blockers', '- Missing access.', '## Thresholds', '- Ignore this.'
+    ].join('\n'));
+    assert.deepEqual(s.ready, ['Owner playtest. Compare the two routes.']);
+    assert.deepEqual(s.housekeeping, ['Retire an old reminder.']);
+    assert.deepEqual(s.context, ['Run checks in batches.']);
+    assert.equal(s.needs.length, 1);
+    assert.equal(s.holds.length, 3);
+  });
+
+  await check('one playable result keeps its instructions, limits and owner prompt distinct', async () => {
+    const { sections: s } = parseDoc([
+      '## Ready to play', 'Open the demo. Pick a route. Check the timer.',
+      '## Limits and next decisions', 'The last scene has no sound.', '',
+      '1. Owner playtest. Is the fork clear?', '2. Adjust pacing after feedback.',
+      '## Optional housekeeping', '- Retire a reminder.', '- Check space.'
+    ].join('\n'));
+    assert.deepEqual(s.ready, ['Open the demo. Pick a route. Check the timer. Owner playtest. Is the fork clear?']);
+    assert.deepEqual(s.context, ['The last scene has no sound.']);
+    assert.equal(s.housekeeping.length, 2);
+    assert.equal(s.holds.length, 0);
+    assert.equal(s.next.length, 1);
+  });
+
+  await check('legacy snapshots default new counts to zero and reject malformed counts', async () => {
+    const doc = { counts: { needs: 2, holds: 1, next: 0 } };
+    const raw = { schema: 2, machine: 'mac', generatedAt: new Date().toISOString(), projects: [{ id: 'demo', doc }] };
+    const c = validateSnapshot(raw, 'mac').projects[0].doc.counts;
+    assert.equal(c.needs, 2);
+    assert.equal(c.ready, 0);
+    doc.counts.housekeeping = -1;
+    assert.equal(validateSnapshot(raw, 'mac'), null);
+  });
+
   // A fictional project with a status doc.
   await mkdir(join(proj, 'docs'), { recursive: true });
   await writeFile(join(proj, 'docs', 'CURRENT.md'), [
     '# Garden Planner', '', `Last verified: ${new Date().toISOString().slice(0, 10)}`, '',
     '## Open questions for the owner', '- Pick a watering schedule format. <script>alert(1)</script>', '',
+    '## Ready to try', '- Walk through the greenhouse.', '## Housekeeping', '- Close the old reminder.',
+    '## Standing policies', '- Use organic seeds.',
     '## Holds', '- Waiting on the seed catalogue.', '', '## Next actions', '- Draft the plot editor.', ''].join('\n'));
   git(proj, 'init', '-q'); git(proj, 'add', '.'); git(proj, 'commit', '-qm', 'Start');
 
@@ -52,7 +94,14 @@ try {
     const snap = JSON.parse(raw);
     assert.equal(snap.machine, 'linux');
     assert.equal(snap.projects[0].id, 'garden-planner');
-    assert.ok(!/watering|seed catalogue|plot editor|Start/.test(raw), 'snapshot must not carry doc text or commit subjects');
+    assert.ok(!/watering|seed catalogue|plot editor|Start|greenhouse|reminder|organic/.test(raw), 'snapshot must not carry doc text or commit subjects');
+    assert.deepEqual(snap.projects[0].doc.counts, { needs: 1, holds: 1, ready: 1, housekeeping: 1, context: 1, next: 1 });
+    snap.machine = 'mac';
+    snap.projects[0].git.sha = snap.projects[0].git.sha.startsWith('a') ? 'bbbbbbb' : 'aaaaaaa';
+    await writeFile(join(cc, 'status/mac.json'), JSON.stringify(snap));
+    snap.machine = 'windows';
+    snap.generatedAt = '2000-01-01T00:00:00Z';
+    await writeFile(join(cc, 'status/windows.json'), JSON.stringify(snap));
   });
 
   const port = await new Promise(r => { const s = createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
@@ -70,6 +119,9 @@ try {
       assert.equal(ok.status, 200);
       const state = await ok.json();
       assert.equal(state.live.projects[0].doc.sections.needs.length, 1);
+      assert.deepEqual(state.live.projects[0].revisionDifferences.map(d => d.machine), ['mac']);
+      assert.equal(state.others.find(o => o.machine === 'windows').stale, true);
+      assert.equal(state.others.find(o => o.machine === 'mac').projects[0].doc.counts.ready, 1);
       assert.equal((await fetch(base + '/', { method: 'POST' })).status, 405);
     });
   } finally { server.kill(); }
@@ -92,6 +144,14 @@ try {
     assert.deepEqual(replies.get(2).result.tools.map(t => t.name).sort(), ['briefing_state', 'project_status']);
     assert.ok(!replies.get(3).result.isError && JSON.stringify(replies.get(3).result).includes('garden-planner'));
     assert.ok(!replies.get(4).result.isError && replies.get(4).result.structuredContent.found);
+    const machines = replies.get(3).result.structuredContent.machines;
+    const first = machines[0].projects[0];
+    assert.equal(first.ready.length, 1);
+    assert.equal(first.housekeeping.length, 1);
+    assert.equal(first.context.length, 1);
+    assert.deepEqual(first.revision_differences.map(d => d.machine), ['mac']);
+    assert.equal(machines.find(m => m.machine === 'mac').projects[0].ready_count, 1);
+    assert.deepEqual(machines.find(m => m.machine === 'windows').projects, []);
     assert.ok(replies.get(5).error, 'unknown tools are rejected');
   });
 

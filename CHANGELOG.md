@@ -4,6 +4,11 @@ The charter and the Command Center kit are versioned separately. Charter version
 
 ## Unreleased
 
+### Briefing and project defaults
+
+- Split ready results, decisions, blockers and housekeeping across the web view, MCP and snapshot counts. Flag revision differences against fresh snapshots.
+- Documented Solo, Team and Studio sizing, workspace etiquette and evidence of handoff. Other proposals retain their existing status.
+
 ### Command Center kit 0.1.0
 
 - First public version of the read-only Briefing: loopback web page, MCP server (`briefing_state`, `project_status`), and per-machine snapshot writer.
@@ -11,6 +16,8 @@ The charter and the Command Center kit are versioned separately. Charter version
 - Setup guide for Claude Code and Codex on macOS, Windows and Linux; smoke test.
 
 ### Repository
+
+- Added a worked example of tracing a player action, comparing two rounds and checking the evidence offline before human playtesting.
 
 - Saved game-delivery research on exact candidate evidence, invalid verifier fixtures and elapsed validation budgets; recorded the completed observation-review reminder without reopening its scope.
 

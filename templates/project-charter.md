@@ -10,6 +10,10 @@
 
 **Owner:** <role or approved public handle>
 
+**Team size:** <Solo by default, Team for independent tasks, Studio for recurring departments. State why, what would justify a change and when to scale back. Keep existing ownership, permissions and review requirements.>
+
+**Workspace:** <background execution where practical, owner-facing apps to preserve, how to identify and close temporary resources safely, evidence to retain>
+
 **Project lead and integration owner:** <one logical role ID; resolve the actual session through a machine-local mapping>
 
 Master pre-fills this template during [project intake](../CHARTER.md#new-project-intake). Replace placeholders from project evidence and applicable preferences. Ask the owner only for choices or information that cannot be established from authorized sources. Completing this template does not activate it.
@@ -81,6 +85,8 @@ For small work, state which focused checks replace the full sequence. Missing re
 Store the completed charter and operational records in the project's approved private store, not this potentially public design repository. Keep paths and actual session IDs in local mappings. If an unreachable reservation cannot be reconciled, only an explicit owner release can clear it, with unrecovered work and return-of-host risks recorded and conflicting old execution fenced or isolated.
 
 ## Reporting and learning
+
+Use the existing status record. Separate decisions, ready results (how to try them and what to judge), blockers (affected outcome and release condition) and optional housekeeping. For cross-machine changes, check differing revisions and record evidence of receipt, integration and first use as applicable.
 
 Surface decisions, results ready to experience, and exceptions. Before calling work complete, check its effect and distinguish observed facts from worker reports.
 

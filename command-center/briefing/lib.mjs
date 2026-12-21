@@ -45,10 +45,16 @@ export async function loadGroups() {
   try { return (await readConfig()).groups ?? []; } catch { return []; }
 }
 
+// Additive count fields keep existing schema 2 snapshots readable.
+const KEYS = ['needs', 'ready', 'holds', 'housekeeping', 'context', 'next'];
 const SECTION_RULES = [
-  { role: 'needs', re: /open questions? for the owner|needs? (you|owner)|decision needed|remaining questions/i },
-  { role: 'holds', re: /hold|blocked|blocking|waiting/i },
-  { role: 'next', re: /next (actions?|steps?)|^next$|^open$/i },
+  { role: 'context', re: /^holds and open evidence$|^standing (rules|policies)|^open evidence$/i },
+  { role: 'holds', re: /\b(blockers?|blocked|blocking)\b/i },
+  { role: 'housekeeping', re: /^waiting (on|for) (the )?owner$|^(optional )?housekeeping$/i },
+  { role: 'ready', re: /^ready (to (try|review|experience|play)|for (owner )?review)$|^owner playtest$/i },
+  { role: 'needs', re: /open questions? for the owner|needs? (you|owner)|decisions? needed|remaining questions/i },
+  { role: 'holds', re: /\b(holds?|waiting)\b/i },
+  { role: 'next', re: /next (actions?|steps?|decisions?)|^next$|^open$/i },
 ];
 
 function clean(text) {
@@ -59,13 +65,17 @@ export function parseDoc(md) {
   const lines = md.split(/\r?\n/);
   const verifiedLine = lines.find(l => /^\s*Last verified:/i.test(l));
   const verifiedMatch = verifiedLine && verifiedLine.match(/(\d{4}-\d{2}-\d{2})|([A-Z][a-z]+ \d{1,2}, \d{4})/);
-  const sections = { needs: [], holds: [], next: [] };
-  let role = null, current = null, bullets = 0, prose = [];
+  const sections = Object.fromEntries(KEYS.map(k => [k, []]));
+  let role = null, current = null, bullets = 0, prose = [], limits = false;
   const push = () => { if (current && role) { sections[role].push(clean(current)); bullets++; } current = null; };
   const endSection = () => {
     push();
-    if (role && !bullets && prose.length) {
-      for (const s of clean(prose.join(' ')).split(/(?<=[.!?])\s+(?=[A-Z])/)) if (s.length > 3) sections[role].push(s);
+    const paragraph = clean(prose.join(' '));
+    if (limits && paragraph) sections.context.push(paragraph);
+    else if (role && !bullets && paragraph) {
+      // Launch instructions and the judgment prompt describe one result.
+      if (role === 'ready') sections.ready.push(paragraph);
+      else for (const s of paragraph.split(/(?<=[.!?])\s+(?=[A-Z])/)) if (s.length > 3) sections[role].push(s);
     }
     bullets = 0; prose = [];
   };
@@ -75,6 +85,7 @@ export function parseDoc(md) {
       endSection();
       const title = clean(h[2]).replace(/\(.*?\)/g, '').trim();
       role = SECTION_RULES.find(r => r.re.test(title))?.role ?? null;
+      limits = /^limits and next decisions$/i.test(title);
       continue;
     }
     if (!role) continue;
@@ -85,11 +96,30 @@ export function parseDoc(md) {
     if (!current && !/^\s*[|>]/.test(line)) prose.push(line.trim());
   }
   endSection();
+  // Legacy status docs mix policy/evidence with holds, and owner trials with next steps.
+  // Keep ambiguous lines visible for inspection. These labels never release a hold.
+  for (const k of ['context', 'housekeeping', 'next', 'ready']) {
+    sections[k] = sections[k].filter(t => {
+      if (!/(?:^|[:.\u2014]\s*)(blocked|blocker|on hold)\b|\b(remains? held|is blocked|are blocked|stays? held|remains? blocked|is on hold)\b/i.test(t)) return true;
+      sections.holds.push(t);
+      return false;
+    });
+  }
+  const results = sections.ready.length;
   sections.next = sections.next.filter(t => {
+    if (/^(the )?owner playtest(?:$|[.:](?:\s|$)|\s+[-–—] )/i.test(t)) {
+      if (results === 1) sections.ready[0] += ' ' + t;
+      else if (!results) sections.ready.push(t);
+      else return true; // Don't guess which of several results this belongs to.
+      return false;
+    }
     if (/^(the )?owner\b/i.test(t)) { sections.needs.push(t); return false; }
     return true;
   });
-  for (const k of Object.keys(sections)) sections[k] = sections[k].filter(Boolean).slice(0, 8).map(s => s.length > 260 ? s.slice(0, 257) + '…' : s);
+  for (const k of KEYS) {
+    const limit = k === 'ready' ? 800 : 260;
+    sections[k] = sections[k].filter(Boolean).slice(0, 8).map(s => s.length > limit ? s.slice(0, limit - 1) + '…' : s);
+  }
   const verified = verifiedMatch ? new Date(verifiedMatch[0] + (verifiedMatch[1] ? 'T12:00:00' : '')) : null;
   return { verified: verified && !isNaN(verified) ? verified.toISOString() : null, sections };
 }
@@ -160,12 +190,30 @@ export async function machineSnapshot(machine = machineId()) {
   return { schema: SCHEMA, machine, generatedAt: new Date().toISOString(), projects };
 }
 
+// Compare only observed IDs. Abbreviated IDs may have different lengths.
+// A difference cannot establish ancestry, current remote state or session adoption.
+export async function briefingSources() {
+  const [live, others] = await Promise.all([machineSnapshot(), otherSnapshots()]);
+  const local = new Map(live.projects.map(p => [p.id, p]));
+  for (const snap of others) {
+    if (snap.stale || snap.error) continue;
+    for (const remote of snap.projects) {
+      const p = local.get(remote.id);
+      if (!p?.available || !remote.available || p.state === 'fridged' || remote.state === 'fridged') continue;
+      const a = p.git?.sha, b = remote.git?.sha;
+      if (!a || !b || b === '?' || a.startsWith(b) || b.startsWith(a)) continue;
+      (p.revisionDifferences ??= []).push({ machine: snap.machine, generatedAt: snap.generatedAt, sha: b });
+    }
+  }
+  return { live, others };
+}
+
 // What leaves this machine: state and counts only. No commit subjects, no status-doc text.
 function exportProject(p) {
   const out = { id: p.id, name: p.name, available: p.available, problems: p.problems, flags: p.flags };
   if (p.git) { const { subject, ...g } = p.git; out.git = g; }
   if (p.doc) out.doc = { path: p.doc.path, verified: p.doc.verified,
-    counts: Object.fromEntries(['needs', 'holds', 'next'].map(k => [k, p.doc.sections?.[k]?.length ?? p.doc.counts?.[k] ?? 0])) };
+    counts: Object.fromEntries(KEYS.map(k => [k, p.doc.sections?.[k]?.length ?? p.doc.counts?.[k] ?? 0])) };
   return out;
 }
 
@@ -230,12 +278,12 @@ function strictSnapshot(raw, expectedMachine) {
     const out = { id, name: str(p.name, 80) ?? id, available: p.available === true, problems: strList(p.problems, 10, 200), flags: strList(p.flags, 10, 200) };
     if (p.git && typeof p.git === 'object') {
       const g = p.git;
-      out.git = { branch: str(g.branch, 120) ?? '?', sha: /^[0-9a-f]{4,40}$/.test(g.sha ?? '') ? g.sha : '?', committedAt: iso(g.committedAt), dirty: int(g.dirty) };
+      out.git = { branch: str(g.branch, 120) ?? '?', sha: typeof g.sha === 'string' && /^[0-9a-f]{4,64}$/.test(g.sha) ? g.sha : '?', committedAt: iso(g.committedAt), dirty: int(g.dirty) };
       if ('ahead' in g) Object.assign(out.git, { ahead: int(g.ahead), behind: int(g.behind) });
     }
     if (p.doc && typeof p.doc === 'object') {
-      const c = p.doc.counts ?? Object.fromEntries(['needs', 'holds', 'next'].map(k => [k, Array.isArray(p.doc.sections?.[k]) ? p.doc.sections[k].length : 0]));
-      out.doc = { path: str(p.doc.path, 120) ?? '?', verified: iso(p.doc.verified), counts: { needs: int(c.needs), holds: int(c.holds), next: int(c.next) } };
+      const c = p.doc.counts ?? Object.fromEntries(KEYS.map(k => [k, Array.isArray(p.doc.sections?.[k]) ? p.doc.sections[k].length : 0]));
+      out.doc = { path: str(p.doc.path, 120) ?? '?', verified: iso(p.doc.verified), counts: Object.fromEntries(KEYS.map(k => [k, int(c[k])])) };
     }
     projects.push(out);
   }

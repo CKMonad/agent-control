@@ -2,7 +2,9 @@
 
 This is the resume point for maintainers and agent sessions: trial history, draft status and open questions. Newcomers should start at the [README](../README.md).
 
-Last verified: 2026-12-12. Saved [game-delivery research](../research/game-delivery-practices.md): exact candidate evidence, invalid verifier fixtures and elapsed validation budgets. These are practical patterns to adapt within each project's existing authority, not charter amendments or a new executor. The owner-adopted shared delivery habits remain in the separate private instruction store. Drafts v0.4/v0.5, the broader studio proposal and execution enrolment remain unapproved. The earlier observation window remains ended; its owner-review reminder was delivered and retired. Historical hook and adapter trials were not rerun.
+Last verified: 2026-12-15. Updated the [game-delivery research](../research/game-delivery-practices.md) with input tracing, matched playtests and offline checks. The owner approved adaptive team sizing, workspace etiquette and Briefing improvements. The kit now separates results, decisions, blockers and housekeeping and flags observed revision differences. The design addition is separate from the historical v0.3 wording approval and the proposed session hierarchy. The owner-adopted shared delivery habits remain in the separate private instruction store. Drafts v0.4/v0.5, the broader studio proposal and execution enrolment remain unapproved. The earlier observation window remains closed. Historical hook and adapter trials were not rerun.
+
+The seven kit smoke checks passed, including mixed status notes, one playable result described across several sentences, legacy snapshot counts, stale snapshots and revision differences. A local headless browser check covered desktop and phone widths, navigation, refresh and plain-text rendering with fictional inputs. These checks do not establish live adoption on other machines.
 
 An isolated Mac AgentPulse observation trial exercised its dashboard, recorded fictional histories, synthetic state changes and restart persistence without model runs. Subsequent bounded trials exercised real native CLI hooks and controlled failure observers, including Paperclip's actual adapters. General unattended failure detection and alerts remain unqualified; see the findings below.
 
@@ -41,7 +43,9 @@ Reuse the existing cycle card, decisions, status/index records, worktrees, engin
 
 The December 11 save checked that the local read-only observation fails closed after its review window. Its owner-review reminder was delivered on December 12 and retired. No new observation window was authorized. The reminder permitted no project action. No fresh real-project runtime state was inferred from earlier reports; those reports retain their original attribution and dates.
 
-## Game-delivery research saved
+## Game-delivery research
+
+The December 15 follow-up adds a [worked example](../research/game-delivery-practices.md#follow-a-failed-action-through-the-game) of isolating a failed input and comparing two rounds. Check the path from input to visible effect and align later actions to the same gameplay event. Keep missing observations explicit. The method can be used within an existing engine. No engine migration or new service is required.
 
 The [research note](../research/game-delivery-practices.md) preserves the useful patterns from a review of sixteen r/aigamedev discussions. The first three priorities are an exact-candidate result view, a known-invalid challenge to an existing verifier, and one elapsed budget across validation preparation and execution. Reuse existing project records and process ownership; distinguish preparation, integrated behavior and owner acceptance. Community accounts are self-reported leads, not tool qualifications or benchmarks.
 

@@ -12,6 +12,7 @@ This repository has two parts: a **small working tool** you can run today, and a
 | --- | --- | --- |
 | **Command Center kit**: a read-only "what needs me?" view across your projects and machines, as a local web page and an MCP server for Claude Code and Codex | Working, in daily use by the author; smoke-tested | [command-center/README.md](command-center/README.md) |
 | **Charter v0.3**: roles, decisions, privacy, domains, hosts | Approved by the author as a working design. Not activated | [Visual guide](VISUAL-GUIDE.md), then [charter](CHARTER.md) |
+| **Project defaults**: Solo, Team and Studio sizing, background work and workspace cleanup | Owner-approved design addition. No automatic assignments | [Team size](CHARTER.md#choosing-the-size-of-a-project-team) |
 | **Drafts v0.4 and v0.5**: acting from the pane; tiers, a decision queue, session lifecycle | Proposed, not approved. Marked inline in the charter | [Charter: tiers and decision queue](CHARTER.md#tiers-of-sessions) |
 | Project charter template and worked example | Illustrative, fictional | [Template](templates/project-charter.md), [example](examples/project-round-trip.md) |
 | Research notes | Documentation-level leads, not recommendations | [research/](research/) |

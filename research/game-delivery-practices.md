@@ -10,6 +10,23 @@ Research reviewed on 2026-12-12 across sixteen r/aigamedev discussions. These ar
 
 Use one existing authorized task to assess these patterns. Measure time to a usable result, repeated validation work and owner interruptions. More test output is not itself a better delivery.
 
+## Follow a failed action through the game
+
+The [Talos developer's account](https://www.reddit.com/r/aigamedev/comments/1yllycc/we_built_a_game_engine_so_you_can_vibe_code_more/) and [engine documentation](https://docs.talosengine.ai/0.7/guides/editor) describe replay, headless checks and inspection of game state. The useful question for an existing game is how far a player's action got. The author's performance claims have not been independently checked here.
+
+For example, a player presses a switch and a bridge stays raised. Check what reached the controller, whether a menu consumed the action, whether the binding fired, whether a valid request left the client, what the host decided and whether the bridge actually moved. A successful request and a visible change are separate observations.
+
+Reuse existing local diagnostics. Keep round identity, clocks, counters and short reasons. Separate client observations from authoritative results. Mark gaps, especially when several inputs can fall between samples. A missing event cannot tell you which layer swallowed it. Keep raw evidence in the project.
+
+## Compare one choice across two rounds
+
+1. Pick a decision and an observable consequence. For the bridge, does taking the switch route let a teammate cross sooner?
+2. Use the same build, map, starting positions and time limit. Start fresh if a rematch rotates positions. Change one action and document any other differences.
+3. Compare the delay to the first crossing and the timing of later actions relative to that crossing. Equal action counts can hide a different sequence. Reject a comparison when the wrong round, changed setup or missing observations could explain the difference.
+4. Check the reader offline with one valid pair and one deliberately mismatched pair. Play the real build to confirm what the player could see. Ask what cue changed their decision and what they gave up.
+
+This produces a repeatable comparison without assuming that the simulation replays identically. A scripted pair can expose a dominant strategy. Human play is still needed to judge readability and tension.
+
 ## Later candidates
 
 - For visual changes, use a repeatable camera, lighting, resolution and UI state for inspected before/after comparisons. Captures support visual judgment; interaction claims still need actual inputs. See the [workflow discussion](https://www.reddit.com/r/aigamedev/comments/1vtpgo6/what_is_your_actual_workflow_for_making_a/).

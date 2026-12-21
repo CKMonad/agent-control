@@ -38,6 +38,26 @@ Each project and assignment has one declared execution owner. Master sessions on
 
 Sessions receive roles explicitly. Loading shared instructions does not make every session a master.
 
+### Choosing the size of a project team
+
+*Owner-approved design addition, separate from the v0.4 and v0.5 proposals.*
+
+| Mode | When it helps | How work returns |
+| --- | --- | --- |
+| Solo (default) | One lead can deliver and verify the next result directly. | The lead does the work and obtains any required independent review. |
+| Team | Separate tasks can proceed independently with clear boundaries. | Temporary specialists return evidence to the lead for integration. |
+| Studio | Recurring parallel work needs lasting department ownership. | Department owners keep context in project records. One integration owner delivers the combined result. |
+
+Use the smallest arrangement that fits the work. Reassess when dependencies change.
+Return to a smaller team after the last handoff is verified. Preserve existing
+assignments, holds and required reviews. A mode never authorizes dispatch,
+additional providers, a change of ownership or a waiver of project rules.
+
+Keep routine work in the background. Leave the owner's interactive sessions
+available. Track temporary processes and windows and close only those the agent
+can safely identify as its own, including after errors. Preserve evidence and
+anything the owner asked to keep open. Report uncertain cleanup.
+
 ### Tiers of sessions
 
 *Proposed in draft v0.5; not yet approved by the owner.*
@@ -64,6 +84,11 @@ Master Control surfaces:
 3. **Exception:** a blocker, failure, conflict, or impending deadline outside delegated resolution.
 
 Each item states why it matters, what is ready, the recommendation, and where to continue. Routine progress remains available without becoming an interruption.
+
+Separate optional housekeeping from blocked work. Name the affected outcome and
+what would unblock it. For a result, give the owner a way to try it and a specific
+question to judge. When machine revisions differ, show the source and age of the
+observations. Check the destination before claiming receipt, integration or use.
 
 ### The control pane
 

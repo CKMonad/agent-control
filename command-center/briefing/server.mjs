@@ -5,7 +5,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
-import { machineSnapshot, otherSnapshots, loadGroups, STALE_DAYS, SNAPSHOT_STALE_DAYS } from './lib.mjs';
+import { briefingSources, loadGroups, STALE_DAYS, SNAPSHOT_STALE_DAYS } from './lib.mjs';
 
 const PORT = Number(process.env.COMMAND_CENTER_PORT || 4319);
 const TOKEN = randomBytes(24).toString('hex');
@@ -19,8 +19,8 @@ const BASE_HEADERS = { 'cache-control': 'no-store', 'x-content-type-options': 'n
 let cached = null, cachedAt = 0, inflight = null;
 async function state() {
   if (cached && Date.now() - cachedAt < 5000) return cached;
-  inflight ??= Promise.all([machineSnapshot(), otherSnapshots(), loadGroups()])
-    .then(([live, others, groups]) => { cached = JSON.stringify({ live, others, groups, staleDays: STALE_DAYS, snapshotStaleDays: SNAPSHOT_STALE_DAYS }); cachedAt = Date.now(); return cached; })
+  inflight ??= Promise.all([briefingSources(), loadGroups()])
+    .then(([{ live, others }, groups]) => { cached = JSON.stringify({ live, others, groups, staleDays: STALE_DAYS, snapshotStaleDays: SNAPSHOT_STALE_DAYS }); cachedAt = Date.now(); return cached; })
     .finally(() => { inflight = null; });
   return inflight;
 }
