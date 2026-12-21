@@ -57,6 +57,12 @@ Design for the owner's actual workflow first. The current preferences are Codex 
 
 Keep explanations accessible to readers without an engineering background. Technical detail belongs in the charter and supporting material; the visual guide should explain the experience in plain language. Keep private operational data separate so the design remains suitable for later sharing.
 
+### Parallel development
+
+For substantial work, prefer a lead integrating concurrent specialist tasks over a lead doing every task in sequence. Specialists own distinct files and results; the lead maintains shared interfaces, integrates their changes and verifies the combined experience. Builds and interactive checks take turns where the host requires it, while independent work continues. Small or tightly coupled tasks can stay solo. Use a temporary Team, or retain Studio responsibilities when recurring work warrants them.
+
+This is the owner's requested design direction of 2026-12-19, documented in [parallel project teams](CHARTER.md#parallel-project-teams) and the [practical pattern](research/parallel-development.md). Independent documentation review returned [READY_AS_DRAFT](REVIEW.md#parallel-development-review-2026-12-19); the design grants no execution permissions or adoption of unrelated draft proposals.
+
 ## Foundations
 
 Verification and review practices draw on **Lauren Tan (poteto)'s pstack**. This is an independent adaptation, not an official pstack project or an endorsed integration. See [ATTRIBUTION.md](ATTRIBUTION.md) for primary sources and license details.

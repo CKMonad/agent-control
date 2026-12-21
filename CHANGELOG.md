@@ -17,6 +17,11 @@ The charter and the Command Center kit are versioned separately. Charter version
 
 ### Repository
 
+- Saved a broader public-community AI game-development research report and focused Epic case analysis, including evidence limitations and bounded-delivery experiments. No active project scope or runtime changed.
+
+- Added the owner-requested parallel-development direction: bounded specialists working concurrently, one integration owner, explicit write boundaries and serialized shared resources. Updated the charter, guide, project template and fictional example; no executor or new permissions.
+- Independent Codex documentation review returned READY_AS_DRAFT for the parallel-development change, with no blocking findings; recorded its scope and limits in REVIEW.md.
+
 - Added a worked example of tracing a player action, comparing two rounds and checking the evidence offline before human playtesting.
 
 - Saved game-delivery research on exact candidate evidence, invalid verifier fixtures and elapsed validation budgets; recorded the completed observation-review reminder without reopening its scope.

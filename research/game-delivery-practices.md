@@ -2,6 +2,8 @@
 
 Research reviewed on 2026-12-12 across sixteen r/aigamedev discussions. These are adapted recommendations, not charter amendments. Posts and comments describe personal experience, sometimes alongside product promotion; they do not establish independent benchmarks or qualify any tool.
 
+The broader [December 19 community research](ai-gamedev-community-research-2026-12-19.md) adds engine forums, jam devlogs, source-quality notes and candidate experiments. A separate [Epic case analysis](epic-agent-swarm-analysis-2026-12-19.md) examines scope, evidence and applicability to a small team. These are research findings, not automatic project changes.
+
 ## First three priorities
 
 1. **Present the exact candidate and its evidence.** Extend the existing delivery record with the intended player action, candidate identity, platform, how to try it, evidence and remaining uncertainty. Keep technical checks, integrated behavior and owner acceptance distinct. A result reader can locate recorded evidence; it cannot establish that a game was played. The [game-jam account](https://www.reddit.com/r/aigamedev/comments/1xxn53p/first_game_jam_without_gamedev_background/) highlights the gap between reported success and actual play.

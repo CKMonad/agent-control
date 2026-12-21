@@ -46,13 +46,28 @@ The current fictional Mac trial exercises only a small part of this picture. Pap
 
 You can visit any project. You do not have to send every conversation through master control.
 
-Start **Solo** with one lead. Use **Team** for a few independent tasks and
-**Studio** when recurring work needs lasting department owners. Shrink the team
-again when that need passes. One lead owns integration throughout, and
-required checks still apply. Routine tests run in the background where possible.
-Agents leave your apps alone and clean up their own temporary windows.
+## How does the team work in parallel?
 
-**In practice there are four layers (proposed, draft v0.5).**
+For substantial work, the lead gives independent pieces to specialists who work at the same time. One can improve the player controls while another designs the menu and an art director checks the scene. The lead keeps the whole result coherent, integrates their work and checks the build you will actually use. This is the owner's requested direction for future development; it does not switch on a team by itself.
+
+Each specialist gets a clear result and its own files. They agree on shared interfaces before changing them. The lead can work on another piece too, without editing a specialist's files. An art director can brief a mockup or modeling specialist within the project's existing permissions. A small job can stay with one agent; a recurring workload can keep specialist context in the project notes without keeping every worker running.
+
+Some steps still take turns. One computer may run only one heavy build or one interactive play check at a time. The rest of the team can continue independent work without changing the version being tested. When a specialist finishes, the lead checks what it produced, integrates it, and verifies the combined result. A specialist's report is not yet a delivered feature.
+
+The point is to reach usable results sooner without making you route messages between agents. Track what you can try, what failed and what needed rework. More busy agents alone do not prove the approach helped. See the [fictional parallel-work example](examples/project-round-trip.md#parallel-work-behind-the-visit) for the division of work.
+
+Use **Solo** for a small job or one that depends on a single shared file.
+A **Team** brings specialists together for one result. A **Studio** keeps
+department owners for recurring work. Scale back once the need passes.
+One lead owns integration throughout, and required checks still apply.
+
+Agents run routine tests in the background where possible, leave your apps
+alone and clean up their own temporary windows.
+
+## How are sessions organized?
+
+**There are four proposed layers (draft v0.5).**
+
 - **The command center** is your one overall view across work and personal life.
 - **Each area that needs it** gets its own master. For example, a job can have a master that reads your calendar, mail and chats twice a day and sends each item to whoever owns it.
 - **A standing lead** owns each project, or each part of a job such as press or events.

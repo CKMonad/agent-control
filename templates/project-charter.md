@@ -10,7 +10,7 @@
 
 **Owner:** <role or approved public handle>
 
-**Team size:** <Solo by default, Team for independent tasks, Studio for recurring departments. State why, what would justify a change and when to scale back. Keep existing ownership, permissions and review requirements.>
+**Team size:** <Solo for small or tightly coupled work, Team by default for substantial independent tasks, Studio for recurring departments. State why, what would justify a change and when to scale back. Keep existing ownership, permissions and review requirements.>
 
 **Workspace:** <background execution where practical, owner-facing apps to preserve, how to identify and close temporary resources safely, evidence to retain>
 
@@ -35,6 +35,24 @@ Master pre-fills this template during [project intake](../CHARTER.md#new-project
 - Reassignment and unavailable-host procedure: <safe reconciliation>
 
 Use existing project documentation conventions. Avoid creating a competing source of truth. Keep credentials and sensitive machine mappings out of portable records.
+
+## Parallel work plan
+
+For substantial work, prefer concurrent independent assignments under one integration owner. Choose solo or sequential work when scope, dependencies or actual resource limits justify it; name the reason. This plan follows the [parallel-team design](../CHARTER.md#parallel-project-teams), within this project's adopted authority.
+
+- Team shape: <temporary Team, recurring Studio responsibilities, or solo with reason>
+- One shared outcome and integration owner: <result, owner and the owner's own non-overlapping task, if any>
+- Concurrency and shared budget: <project-wide limit including lead and any nested specialists; permitted providers/hosts>
+- Shared interfaces and dependency order: <what must be agreed first; what can proceed now>
+- Source isolation: <disjoint files in a shared checkout or permitted isolated branches/worktrees; who may integrate>
+- Serialized resources and frozen candidate: <build/desktop owner, queue and exact source kept stable during verification>
+
+| Specialist task | Owned paths / interfaces it must not edit | Result and acceptance check | Dependency / return point |
+| --- | --- | --- | --- |
+| <independent task A> | <exact paths; shared interface owner> | <inspectable deliverable> | <base, prerequisite, return to lead> |
+| <independent task B> | <disjoint paths; read-only dependencies> | <inspectable deliverable> | <base, prerequisite, return to lead> |
+
+Before calling a handoff received, confirm the destination has the assigned source, paths, workspace access and current direction. Each return names changed paths, actual checks, unresolved issues and commit/run state. The lead checks compatible changes, applies required independent review and verifies the integrated artifact. Record delivered outcomes and integration rework; do not use worker counts as proof of benefit. Keep this plan in the existing owning task/status record rather than create another ledger.
 
 ## Decisions and returning to master
 

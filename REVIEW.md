@@ -75,3 +75,17 @@ Codex ran a read-only review of revision `b70c55b` (draft v0.5) for newcomer com
 - **v0.5 authority rules conflict (§3 vs §6, §8, §9), and failure reporting relies on the failed task (§8):** proposed fixes drafted inline in the charter, not yet approved.
 
 The kit's data contracts (formal schemas) and contributor files were SHOULD-level; contributor files were added. No verdict covers the changes made in response; they need their own review.
+
+## Parallel-development review (2026-12-19)
+
+**Verdict:** READY_AS_DRAFT, documentation only. No blocking findings.
+
+**Reviewer:** an independent Codex agent with a fresh review context and read-only access to the actual files.
+
+**Reviewed change:** the parallel-development working-tree patch based on `ec180c9`, covering `CHARTER.md`, `README.md`, `VISUAL-GUIDE.md`, `templates/project-charter.md`, `examples/project-round-trip.md`, `research/parallel-development.md`, `docs/checkpoint.md` and `CHANGELOG.md`. The reviewer inspected all seven tracked diffs, the complete new research note and relevant surrounding authority, verification and lifecycle text. This is not a verdict on all unchanged draft v0.4/v0.5 content.
+
+The review found the one integration owner, bounded specialist writes, existing review and permission limits, frozen verification inputs and inactive design status consistent across the charter, guide, template and example. The observation note distinguishes division of labor from measured speedup and owner acceptance. No identifiable private project details were found in the inspected additions.
+
+The only closeout request was to replace the new unreviewed labels with the review's precise scope. Those labels and this review record were updated; no design repair was required. The reviewer did not inspect the private source project, independently establish the observation claims, test a parallel workflow, review unchanged kit implementation or grant activation/owner approval. Local link/anchor and whitespace checks are maintainer validation, separate from the independent verdict. Future substantive changes need their own review scope.
+
+A focused closeout review confirmed READY_AS_DRAFT for the final nine-file patch, including the updated status labels and this review record. It found no review overclaims or incorrect review-link anchors. The final factual closeout sentence records that confirmation.
