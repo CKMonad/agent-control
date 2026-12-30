@@ -46,6 +46,9 @@ For substantial work, prefer concurrent independent assignments under one integr
 - Shared interfaces and dependency order: <what must be agreed first; what can proceed now>
 - Source isolation: <disjoint files in a shared checkout or permitted isolated branches/worktrees; who may integrate>
 - Serialized resources and frozen candidate: <build/desktop owner, queue and exact source kept stable during verification>
+- For recurring work, reuse the existing project record. Identify the lead session, open findings, existing checks and any differences between local work and returned revisions.
+- For each shared interaction, name the player perspectives, expected state, one writer per path and who runs and cleans up the test. Record a repeatable scenario per question on the named build.
+- For each failure, record the repair owner, returned revision, independent retry, adjacent case and remaining human judgment. Carry open findings forward when no build arrives.
 
 | Specialist task | Owned paths / interfaces it must not edit | Result and acceptance check | Dependency / return point |
 | --- | --- | --- | --- |

@@ -4,6 +4,8 @@ The charter and the Command Center kit are versioned separately. Charter version
 
 ## Unreleased
 
+- Added a recurring project example with one lead session, parallel player perspectives, shared builds and independent retests across revisions.
+
 ### Briefing and project defaults
 
 - Split ready results, decisions, blockers and housekeeping across the web view, MCP and snapshot counts. Flag revision differences against fresh snapshots.

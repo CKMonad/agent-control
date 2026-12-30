@@ -37,6 +37,14 @@ The specialists confirm their assignments and actual source before writing. The 
 
 *Under draft v0.5 (proposed),* the same item is one row in the domain's decision queue. For example: `Q-014 · game lead · Direction · Which opening: A or B? · Recommended: A · Default: hold the opening work · Deadline: none`. Because the choice is Direction, the owner could also answer "Q-014: A, keep the danger" from master, and master would forward those exact words to the lead. Visiting the lead, as below, is still the richer path when the owner wants to see the comparison first.
 
+### The next build
+
+Suppose the project now needs recurring two-player tests. The same lead keeps the review session and assigns one specialist to the pilot and another to the navigator. They agree that the first boost consumes one charge on both displays. The pilot specialist owns the control handler. The navigator specialist owns the instrument panel. The art director checks whether the flash hides the gauge.
+
+The playtest operator runs two encounters on build B7. A single boost updates both displays. A rapid second press during cooldown leaves the navigator showing an extra charge. Both observations come from the same pair of clients. The operator closes the clients and returns the second case to the panel owner. A scheduled check finds no newer build, so the issue stays open.
+
+On B8 an independent tester repeats the double press and then boosts after cooldown. Both displays agree in each case. The lead can now offer the owner a specific trial. Fly the opening together and decide whether the flash makes the remaining charge hard to read. The scripted checks established agreement between displays. Readability still needs human judgment.
+
 ## 2. The owner makes a project decision
 
 **Project lead:** Version A gives you a strong ability immediately. Version B builds toward an early victory. Here are the playable comparisons and checks. I recommend A, but the pacing judgment is yours.

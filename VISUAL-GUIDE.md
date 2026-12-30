@@ -61,6 +61,12 @@ A **Team** brings specialists together for one result. A **Studio** keeps
 department owners for recurring work. Scale back once the need passes.
 One lead owns integration throughout, and required checks still apply.
 
+For recurring work, you can stay in one project chat. The lead brings
+compatible changes together for one test build. A tester can check the
+same moment from both players’ seats and repeat a failed action after a fix.
+You get a specific thing to try and a clear account of what still needs
+your judgment. See [the two-player example](examples/project-round-trip.md#the-next-build).
+
 Agents run routine tests in the background where possible, leave your apps
 alone and clean up their own temporary windows.
 

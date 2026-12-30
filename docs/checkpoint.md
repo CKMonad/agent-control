@@ -1,8 +1,10 @@
 # Maintainer checkpoint
 
+Last verified: 2026-12-22. The [recurring project example](../research/parallel-development.md#one-session-across-several-builds), guide and template now show how a lead keeps continuity across builds and returns failed interactions for independent retest. This is illustrative guidance. Charter wording, activation and the kit are unchanged. No independent review covers these additions.
+
 This is the resume point for maintainers and agent sessions: trial history, draft status and open questions. Newcomers should start at the [README](../README.md).
 
-Last verified: 2026-12-20. Integrated the Briefing updates with the December 19 parallel-development design. The kit separates ready results, decisions, blockers and housekeeping, and flags differences between local revisions and fresh snapshots. For substantial work with independent tasks, prefer parallel specialists under one integration lead. Small or tightly coupled work can stay Solo. The [December 19 review](../REVIEW.md#parallel-development-review-2026-12-19) covers the specified parallel-development patch only. The merged changes have no new independent verdict.
+2026-12-20. Integrated the Briefing updates with the December 19 parallel-development design. The kit separates ready results, decisions, blockers and housekeeping, and flags differences between local revisions and fresh snapshots. For substantial work with independent tasks, prefer parallel specialists under one integration lead. Small or tightly coupled work can stay Solo. The [December 19 review](../REVIEW.md#parallel-development-review-2026-12-19) covers the specified parallel-development patch only. The merged changes have no new independent verdict.
 
 The [game-delivery examples](../research/game-delivery-practices.md) cover input tracing, matched playtests and offline checks. The [community research](../research/ai-gamedev-community-research-2026-12-19.md) and [Epic case analysis](../research/epic-agent-swarm-analysis-2026-12-19.md) favor bounded playable deliverables, clear ownership, engine feedback and explicit stop conditions. They establish no general speedup and change no active project scope.
 
